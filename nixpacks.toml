@@ -1,5 +1,5 @@
 [phases.install]
-cmds = ["npm ci --no-audit"]
+cmds = ["node scripts/install-coolify.cjs"]
 
 [start]
 cmd = "npm start"
