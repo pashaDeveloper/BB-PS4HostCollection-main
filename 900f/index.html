@@ -1,55 +1,67 @@
 <html>
   <head>
     <meta charset="utf-8">
-    <title>PS4 Jailbreak</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS4 9.00 | تکنوسارا</title>
     <script src="./bundle.js"></script>
     <style>
+      * { box-sizing: border-box; }
       body {
-        background-image: url("bg.jpg");
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-color: #252526;
-        color: #cccccc;
+        margin: 0;
+        min-height: 100vh;
+        padding: 2rem 1rem;
+        background: radial-gradient(ellipse at 18% 0%, #0649bd 0%, #052784 38%, #03145a 68%, #020932 100%);
+        color: #fff;
         font-family: "Segoe UI", Tahoma, sans-serif;
         text-align: center;
       }
-      h2 {
-        margin-bottom: 20px;
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -20%;
+        pointer-events: none;
+        background: radial-gradient(ellipse at 38% 30%, rgba(39, 155, 255, .36), transparent 55%);
+        animation: background-drift 16s ease-in-out infinite alternate;
+      }
+      @keyframes background-drift {
+        from { transform: translate(-6%, -4%); }
+        to { transform: translate(10%, 8%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body::before { animation: none; }
+      }
+      main { position: relative; max-width: 42rem; margin: 0 auto; }
+      h1 { margin: 1rem 0; color: #c5eeff; font-size: 1.65rem; }
+      a { color: #c5eeff; }
+      #console, .store-contact {
+        border: 1px solid #5689c6;
+        border-radius: 12px;
+        background: #061c53;
+        padding: 1rem;
+        margin: 1.25rem 0;
       }
       #console {
-        font-family: monospace;
-        background-color: #1e1e1e;
-        color: #cccccc;
-        border: 1px solid #3c3c3c;
-        padding: 12px;
-        border-radius: 6px;
-        margin-top: 20px;
+        color: #ccc;
+        min-height: 3rem;
         text-align: left;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
       }
       #jailbreakBtn {
-        margin-top: 20px;
-        padding: 12px 24px;
-        font-size: 18px;
+        padding: .65rem 1.25rem;
+        font: inherit;
         font-weight: bold;
-        background: #007acc;
+        background: #0965bd;
         color: #fff;
-        border: none;
-        border-radius: 6px;
+        border: 1px solid #75bbff;
+        border-radius: 8px;
         cursor: pointer;
       }
-      #jailbreakBtn:disabled {
-        background: #555555;
-        color: #aaaaaa;
-        cursor: not-allowed;
-      }
-      #jailbreakBtn:not(:disabled):hover {
-        background: #005a9e;
-      }
-      footer {
-        margin-top: 30px;
-        font-size: 14px;
-        color: #888;
-      }
+      #jailbreakBtn:disabled { background: #364968; color: #d3def0; cursor: not-allowed; }
+      .store-contact h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+      .store-address { font-style: normal; line-height: 1.7; }
+      .store-link { display: inline-block; margin: .55rem .4rem 0; }
+      footer { color: #c2d3eb; font-size: .875rem; }
     </style>
     <script>
       if (window.applicationCache.status === 0) { // 0: UNCACHED
@@ -58,20 +70,34 @@
     </script>
   </head>
   <body>
-    <h2>PSFree: A PS4 7.00 - 9.60 Exploit Chain</h2>
-    <div>
-      <button id="jailbreakBtn">Start Jailbreak</button>
-    </div>
-    <div style="margin-top: 15px;">
-      <label style="font-size: 16px;">
-        <input type="checkbox" id="autoRunCheck" checked>
-        Autorun in <span id="countdown">5</span> seconds
-      </label>
-    </div>
-    <pre id="console"></pre>
-    <footer>
-      UI Designed by <strong>Feyzee</strong>
-    </footer>
+    <main>
+      <a href="../index.html" dir="rtl" lang="fa">بازگشت به صفحهٔ اصلی</a>
+      <h1 dir="rtl" lang="fa">هاست PS4 نسخهٔ ۹٫۰۰ | تکنوسارا</h1>
+      <div>
+        <button id="jailbreakBtn">Start Jailbreak</button>
+      </div>
+      <div style="margin-top: 15px;">
+        <label style="font-size: 16px;">
+          <input type="checkbox" id="autoRunCheck" checked>
+          Autorun in <span id="countdown">5</span> seconds
+        </label>
+      </div>
+      <pre id="console"></pre>
+      <section class="store-contact" dir="rtl" lang="fa" aria-labelledby="store-contact-title">
+        <h2 id="store-contact-title">تماس با فروشگاه تکنوسارا</h2>
+        <address class="store-address">
+            ارومیه، فلکه خیام، پاساژ شهریار، طبقه همکف<br>
+            انتهای راهروی چپ، مغازه آخری، پلاک ۲۰۱
+        </address>
+        <div class="store-links">
+            <a class="store-link" href="tel:09392640650">تماس با فروشگاه <span dir="ltr">09392640650</span></a>
+            <a class="store-link" href="https://technosara.com/" target="_blank" rel="noopener noreferrer">وب‌سایت فروشگاه <span dir="ltr">Technosara.com</span></a>
+        </div>
+          </section>
+      <footer>
+        UI Designed by <strong>Feyzee</strong>
+      </footer>
+    </main>
   </body>
   <script>
     // Logging utility
