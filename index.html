@@ -404,6 +404,19 @@
             line-height: 2;
         }
 
+        .store-admin {
+            color: #c1dcf6;
+            font-size: 0.95rem;
+            margin-top: 0.45rem;
+        }
+
+        .store-admin span {
+            display: inline-block;
+            color: #ffffff;
+            margin-inline-start: 0.4rem;
+            font-weight: 600;
+        }
+
         .store-links {
             display: flex;
             flex-wrap: wrap;
@@ -619,6 +632,12 @@
                     بازهٔ فریمور 7.00 تا 13.52
                     </div>
                 </div>
+                <div class="version-card fw-900" onclick="selectFirmware('fireball')" tabindex="0" data-version="1400">
+                    <div class="version-badge">فریمور</div>
+                    <div class="version-title" dir="ltr">14.00–14.05</div>
+                    <div class="version-number">Fireball</div>
+                    <div class="version-description">برای ورود به هاست Fireball کلیک کنید.</div>
+                </div>
                 <!--
                  <div class="version-card fw-900" " onclick="selectFirmware('13xxgr')" tabindex="0" data-version="900">
                     <div class="version-badge">فریمور</div>
@@ -642,14 +661,15 @@
         </div>
 
         <section class="store-contact" dir="rtl" lang="fa" aria-labelledby="store-contact-title">
-            <h2 id="store-contact-title">تماس با فروشگاه تکنوسارا</h2>
+            <h2 id="store-contact-title">تماس با فروشگاه تکنوسرا</h2>
             <address class="store-address">
                 ارومیه، فلکه خیام، پاساژ شهریار، طبقه همکف<br>
                 انتهای راهروی چپ، مغازه آخری، پلاک ۲۰۱
             </address>
+            <p class="store-admin">آیدی ادمین: <span dir="ltr">nullexceptionhandler</span></p>
             <div class="store-links">
                 <a class="store-link" href="tel:09392640650">تماس با فروشگاه <span dir="ltr">09392640650</span></a>
-                <a class="store-link" href="https://technosara.com/" target="_blank" rel="noopener noreferrer">وب‌سایت فروشگاه <span dir="ltr">Technosara.com</span></a>
+                <a class="store-link" href="https://technosara.com/" target="_blank" rel="noopener noreferrer">وب‌سایت فروشگاه <span dir="ltr">technosara.com</span></a>
             </div>
         </section>
 
@@ -690,6 +710,9 @@
                 case '713gh':
                     window.location.href = 'g2all/index.html';
                     break;  
+                case 'fireball':
+                    window.location.href = '4/index.html';
+                    break;
             }
         }
 
@@ -701,7 +724,7 @@
         // and track which card has focus via the focus event.
 
         var currentFocus = -1;
-        var cards = document.querySelectorAll('.version-card');
+        var cards = document.querySelectorAll('.version-card[tabindex]');
 
         // Track focus changes — fires when PS4 cursor lands on a card
         for (var i = 0; i < cards.length; i++) {
@@ -722,6 +745,7 @@
 
         // Global Enter/Space fallback (in case focus is not on a card)
         document.addEventListener('keydown', function (e) {
+            if (e.target.closest && e.target.closest('a[href]')) return;
             if (e.key === 'Enter' || e.keyCode === 13 || e.key === ' ' || e.keyCode === 32) {
                 if (currentFocus >= 0 && currentFocus < cards.length) {
                     e.preventDefault();
