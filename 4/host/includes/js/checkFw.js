@@ -101,12 +101,15 @@ function CheckFW() {
             if (customTab) toggleVisibility(customTab.id, 1);
             ui.ps4IpInput.value = user.ip;
 
-            var toRemove2 = ['exploit-main-screen', 'scrollDown', 'advancedPayloads', 'custom-tab'];
+            var toRemove2 = [
+                'initial-screen', 'ps-logo-container', 'choosejb-initial',
+                'exploit-main-screen', 'scrollDown', 'advancedPayloads', 'custom-tab'
+            ];
             elementsToHide = elementsToHide.filter(function (id) {
                 return toRemove2.indexOf(id) === -1;
             });
             elementsToHide.push(
-                'initial-screen', 'henSelection', 'exploitActions', 'autoJbContainer', 'successRate',
+                'henSelection', 'exploitActions', 'autoJbContainer', 'successRate',
                 'bareboneJBOption', 'chooseExploitChain', 'layouts', 'layout', 'theme', 'autoJbOption'
             );
 
