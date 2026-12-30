@@ -715,92 +715,92 @@ section {
         flex-wrap: wrap;
         justify-content: center;
     }
+}
 
-    /* Lightweight blue-glass styling to match the host collection landing page. */
-    body.bg-gray-900 {
-        background: radial-gradient(ellipse at 18% 0%, #0649bd 0%, #052784 38%, #03145a 68%, #020932 100%) !important;
-        background-attachment: fixed;
-        font-family: Tahoma, "Segoe UI", sans-serif;
-    }
+/* Lightweight blue-glass styling to match the host collection landing page. */
+body.bg-gray-900 {
+    background: radial-gradient(ellipse at 18% 0%, #0649bd 0%, #052784 38%, #03145a 68%, #020932 100%) !important;
+    background-attachment: fixed;
+    font-family: Tahoma, "Segoe UI", sans-serif;
+}
 
-    .mainContainer,
-    #initial-screen,
-    #exploit-main-screen {
-        background: transparent !important;
-    }
+.mainContainer,
+#initial-screen,
+#exploit-main-screen {
+    background: transparent !important;
+}
 
+#initial-screen {
+    padding: 24px;
+}
+
+#ps-logo-container {
+    border: 1px solid rgba(133, 228, 255, 0.3);
+    background: linear-gradient(145deg, rgba(12, 57, 126, 0.72), rgba(3, 22, 69, 0.82)) !important;
+    box-shadow: 0 12px 30px rgba(0, 8, 40, 0.2), inset 0 1px 0 rgba(200, 238, 255, 0.1);
+}
+
+#choosejb-initial,
+#exploit-status-panel {
+    background: linear-gradient(145deg, rgba(12, 57, 126, 0.82), rgba(3, 22, 69, 0.9)) !important;
+    border: 1px solid rgba(109, 191, 255, 0.38);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 8, 40, 0.22), inset 0 1px 0 rgba(200, 238, 255, 0.1);
+}
+
+#choosejb-initial label,
+#henSelection label {
+    background: rgba(28, 86, 158, 0.5) !important;
+    border-color: rgba(133, 228, 255, 0.18) !important;
+    border-radius: 12px;
+}
+
+#choosejb-initial label:hover,
+#henSelection label:hover {
+    background: rgba(34, 112, 196, 0.65) !important;
+}
+
+#exploitContainer {
+    height: auto !important;
+    min-height: 0;
+    padding: 24px !important;
+}
+
+#exploit-status-panel {
+    display: flex !important;
+    width: min(100%, 960px) !important;
+    height: auto !important;
+    min-height: 300px;
+    margin: 0 auto !important;
+}
+
+#DebugConsole {
+    background: rgba(2, 14, 49, 0.7) !important;
+    border: 1px solid rgba(109, 191, 255, 0.18);
+    border-radius: 12px;
+}
+
+#exploitRun {
+    background: linear-gradient(135deg, #0751ad, #086bba) !important;
+    border: 1px solid rgba(139, 220, 255, 0.45);
+    border-radius: 12px;
+}
+
+#exploitRun:hover {
+    background: linear-gradient(135deg, #086bba, #128bd5) !important;
+}
+
+@media (max-width: 640px) {
     #initial-screen {
-        padding: 24px;
+        padding: 16px;
     }
 
-    #ps-logo-container {
-        border: 1px solid rgba(133, 228, 255, 0.3);
-        background: linear-gradient(145deg, rgba(12, 57, 126, 0.72), rgba(3, 22, 69, 0.82)) !important;
-        box-shadow: 0 12px 30px rgba(0, 8, 40, 0.2), inset 0 1px 0 rgba(200, 238, 255, 0.1);
-    }
-
-    #choosejb-initial,
-    #exploit-status-panel {
-        background: linear-gradient(145deg, rgba(12, 57, 126, 0.82), rgba(3, 22, 69, 0.9)) !important;
-        border: 1px solid rgba(109, 191, 255, 0.38);
-        border-radius: 18px;
-        box-shadow: 0 12px 30px rgba(0, 8, 40, 0.22), inset 0 1px 0 rgba(200, 238, 255, 0.1);
-    }
-
-    #choosejb-initial label,
-    #henSelection label {
-        background: rgba(28, 86, 158, 0.5) !important;
-        border-color: rgba(133, 228, 255, 0.18) !important;
-        border-radius: 12px;
-    }
-
-    #choosejb-initial label:hover,
-    #henSelection label:hover {
-        background: rgba(34, 112, 196, 0.65) !important;
+    #choosejb-initial {
+        padding: 20px 16px !important;
     }
 
     #exploitContainer {
-        height: auto !important;
-        min-height: 0;
-        padding: 24px !important;
-    }
-
-    #exploit-status-panel {
-        display: flex !important;
-        width: min(100%, 960px) !important;
-        height: auto !important;
-        min-height: 300px;
-        margin: 0 auto !important;
-    }
-
-    #DebugConsole {
-        background: rgba(2, 14, 49, 0.7) !important;
-        border: 1px solid rgba(109, 191, 255, 0.18);
-        border-radius: 12px;
-    }
-
-    #exploitRun {
-        background: linear-gradient(135deg, #0751ad, #086bba) !important;
-        border: 1px solid rgba(139, 220, 255, 0.45);
-        border-radius: 12px;
-    }
-
-    #exploitRun:hover {
-        background: linear-gradient(135deg, #086bba, #128bd5) !important;
-    }
-
-    @media (max-width: 640px) {
-        #initial-screen {
-            padding: 16px;
-        }
-
-        #choosejb-initial {
-            padding: 20px 16px !important;
-        }
-
-        #exploitContainer {
-            padding: 16px !important;
-        }
+        padding: 16px !important;
     }
 }
 
