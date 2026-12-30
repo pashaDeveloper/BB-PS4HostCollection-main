@@ -1,1266 +1,1016 @@
-<!doctype html>
-<html lang="fa" dir="rtl" manifest="cache.appcache">
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>هاست جیلبریک PS4 9.00 تا 14.05</title>
-<style>
-/* ===== UI: base & layout (options rail width: 23rem; keep .wrap padding-right, .ver-pill right and #footer right in sync) ===== */
-*{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
-html,body{height:100%}
-body{
-  font:16px/1.4 Tahoma,"Segoe UI",Arial,sans-serif;
-  color:#85e4ff;
-  background:#0a397e;
-  min-height:100%;
-  overflow-x:hidden;
-}
-.bg-decoration{
-  position:fixed;top:0;left:0;width:100%;height:100%;overflow:hidden;
-  z-index:0;pointer-events:none;
-}
-.ps-wave{
-  position:absolute;top:-12%;left:-12%;width:124%;height:124%;
-  animation:wave-drift 22s ease-in-out infinite alternate;
-  transform-origin:50% 50%;
-}
-.ps-wave-back{opacity:.65;animation-duration:29s;animation-delay:-12s;animation-direction:alternate-reverse}
-.ps-wave-front{animation-duration:19s;animation-delay:-6s}
-@keyframes wave-drift{
-  from{transform:translate(-2%,2%) rotate(-3deg) scaleY(.94)}
-  to{transform:translate(2%,-3%) rotate(3deg) scaleY(1.08)}
-}
-@media (prefers-reduced-motion:reduce){.ps-wave{animation:none}}
-.wrap{position:relative;z-index:1}
-.wrap{
-  display:-webkit-box;display:-webkit-flex;display:flex;
-  -webkit-flex-direction:column;flex-direction:column;
-  min-height:100vh;padding:1.4rem 2rem 2.8rem;padding-right:25rem;
-}
-#splash{
-  -webkit-box-flex:1;-webkit-flex:1 0 auto;flex:1 0 auto;
-  display:-webkit-box;display:-webkit-flex;display:flex;
-  -webkit-flex-direction:column;flex-direction:column;
-  -webkit-justify-content:center;justify-content:center;
-}
-#splash[hidden],#loader[hidden]{display:none!important}
-.main{
-  display:-webkit-box;display:-webkit-flex;display:flex;
-  -webkit-flex-direction:column;flex-direction:column;
-  -webkit-align-items:center;align-items:center;
-  padding:0 0 .5rem;
-}
-.ver-pill{
-  position:fixed;top:1rem;right:24.2rem;z-index:30;
-  padding:.38rem 1.05rem;border-radius:999px;background:#061e58;
-  border:2px solid #85e4ff;color:#85e4ff;font-size:1rem;font-weight:800;
-  letter-spacing:.02em;
-}
-#homeCard{
-  width:min(860px,100%);margin:0 auto;padding:1.7rem 2.6rem 1.5rem;text-align:center;
-  background:#061e58;border:2px solid rgba(109,191,255,.38);border-radius:26px;
-  display:-webkit-box;display:-webkit-flex;display:flex;
-  -webkit-flex-direction:column;flex-direction:column;
-}
-.home-deco{text-align:center;margin-bottom:.9rem;-webkit-box-ordinal-group:0;order:-2}
-.home-title{
-  font-size:3.9rem;font-weight:900;letter-spacing:.01em;line-height:1.05;color:#85e4ff;
-}
-.home-title .wk{color:#fff;-webkit-text-fill-color:#fff}
-.home-div{
-  display:-webkit-box;display:-webkit-flex;display:flex;
-  -webkit-align-items:center;align-items:center;
-  -webkit-justify-content:center;justify-content:center;
-  margin:.7rem auto 0;color:#85e4ff;
-}
-.home-div i{display:block;width:150px;height:2px;background:#85e4ff;border-radius:2px;margin:0 .5rem;opacity:.85}
-.home-div .home-lock{display:block;width:26px;height:26px}
-.startrow{width:100%;max-width:36rem;margin:.4rem auto .7rem;-webkit-box-ordinal-group:0;order:-1}
-#run{
-  display:block;position:relative;width:100%;border:0;border-radius:999px;
-  background:#85e4ff;
-  color:#061e58;font:inherit;font-size:2.25rem;font-weight:800;padding:1.05rem 3.4rem;letter-spacing:.01em;
-  cursor:pointer;
-}
-#run:disabled{opacity:.75;cursor:default}
-button:focus,.mini:focus,a:focus{outline:3px solid #fff;outline-offset:2px}
-.settings .mini{cursor:pointer}
-#run.retry{background:#39cfff}
-#sub{margin:.75rem 0 0;color:#d7e2ff;font-size:1.15rem;font-weight:700}
-#homeInfo{
-  width:min(860px,100%);margin:1rem auto 0;padding:1rem 1.6rem .95rem;text-align:center;
-  background:#061e58;border:2px solid rgba(109,191,255,.38);border-radius:22px;
-}
-#homeInfo .label,#loaderInfo .label{
-  margin:0 0 .55rem;font-size:1.02rem;font-weight:800;letter-spacing:.14em;
-  text-transform:uppercase;color:#85e4ff;
-}
-.hi-row{
-  display:-webkit-box;display:-webkit-flex;display:flex;
-  -webkit-flex-wrap:wrap;flex-wrap:wrap;
-  -webkit-justify-content:center;justify-content:center;margin:-.3rem;
-}
-.hi-chip{
-  margin:.35rem;padding:.5rem 1.15rem;border:1.5px solid rgba(109,191,255,.38);border-radius:999px;
-  background:#0a397e;font-size:1.18rem;white-space:nowrap;
-}
-.hi-chip .k{color:#85e4ff;font-weight:800;margin-right:.45rem}
-.hi-chip b{color:#fff;font-weight:800}
-.hi-br{-webkit-flex-basis:100%;flex-basis:100%;width:100%;height:0}
-.hi-chip.ok{background:rgba(109,215,255,.16);border-color:#85e4ff}
-.hi-chip.ok .k,.hi-chip.ok b{color:#85e4ff}
-.hi-chip.off b{color:#b8c7ef}
-
-/* Loader */
-#loader{
-  position:relative;width:100%;min-height:0;
-  -webkit-box-flex:1;-webkit-flex:1 0 auto;flex:1 0 auto;
-  padding:.4rem 0 1rem;
-  display:-webkit-box;display:-webkit-flex;display:flex;
-  -webkit-flex-direction:column;flex-direction:column;
-  -webkit-align-items:center;align-items:center;
-  -webkit-justify-content:center;justify-content:center;
-}
-#loader .postjb-card{
-  width:min(860px,100%);margin:0 auto;padding:1.6rem 2.6rem 1.5rem;text-align:center;
-  background:#061e58;border:2px solid rgba(109,191,255,.38);border-radius:26px;
-}
-#status.pill-run,#statusMsg .pill-run{
-  display:block;width:100%;max-width:36rem;margin:.2rem auto .8rem;
-  border:0;border-radius:999px;
-  background:#85e4ff;
-  color:#061e58;font-size:2.25rem;font-weight:800;padding:1.05rem 3.4rem;
-}
-#status{display:none}
-body.running #status{display:block}
-#elapsedMsg{
-  margin:.7rem 0 .15rem;color:#85e4ff;font-weight:800;font-size:1.9rem;
-  letter-spacing:.04em;display:none;font-variant-numeric:tabular-nums;
-}
-/* No live clock during jailbreak - only final time on done/fail */
-body.done #elapsedMsg,body.fail #elapsedMsg{display:block}
-#msg{display:none;margin:.1rem auto .55rem;font-size:1.9rem;font-weight:800;letter-spacing:.06em}
-#msg.ok{color:#85e4ff}
-#msg.bad{color:#ff8a8a}
-#successMsg,#failMsg{display:none;margin:.1rem auto .55rem;font-size:1.15rem;font-weight:800}
-#successMsg{
-  width:100%;max-width:36rem;border:0;border-radius:999px;
-  background:#85e4ff;
-  color:#061e58;font-size:2.35rem;font-weight:800;letter-spacing:.02em;
-  padding:1rem 3.4rem;margin:.2rem auto .1rem;
-  text-align:center;
-}
-#failMsg{
-  padding:.55rem 1.2rem;border-radius:999px;
-  background:rgba(248,113,113,.18);border:1px solid rgba(248,113,113,.45);
-  color:#ffb4b4;
-}
-body.done #status,body.fail #status{display:none!important}
-body.done #msg,body.done #successMsg{display:block}
-body.fail #msg,body.fail #failMsg{display:block}
-#loaderInfo{
-  width:min(860px,100%);margin:1rem auto 0;padding:1rem 1.6rem .95rem;text-align:center;
-  background:#061e58;border:2px solid rgba(109,191,255,.38);border-radius:22px;
-}
-#loaderInfo .label + .hi-row + .label{margin-top:.55rem}
-
-/* ===== UI: options rail ===== */
-.settings{
-  position:fixed;top:0;right:0;bottom:0;width:23rem;z-index:40;
-  overflow-y:auto;padding:1.35rem 1.25rem 1.8rem;text-align:left;
-  background:#061e58;
-  border-left:1px solid rgba(109,215,255,.28);
-}
-.settings .label{margin:0 0 .85rem;font-size:1.15rem;font-weight:800;color:#85e4ff;letter-spacing:.01em}
-.settings .label.slim{margin:1.15rem 0 .45rem;font-size:.92rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#85e4ff}
-.settings .hint{color:#d7e2ff;opacity:.9;font-size:.95rem;font-weight:700;margin:.45rem 0 0}
-.settings .opt{
-  display:block;width:100%;min-height:3.3rem;padding:.85rem 1rem;margin:0;
-  border-radius:14px;text-align:center;font:inherit;cursor:default;
-  background:rgba(109,215,255,.12);border:1.5px solid #85e4ff;
-  color:#85e4ff;
-}
-.settings .opt .t{display:block;font-size:1.05rem;font-weight:800}
-.settings .opt .d{display:block;font-size:.92rem;color:#d7e2ff;margin-top:.2rem;font-weight:700}
-.settings .chip-row{margin:.35rem 0 0}
-.settings .mini{
-  display:inline-block;margin:.25rem .25rem 0 0;padding:.45rem .75rem;border-radius:999px;
-  background:#0a397e;border:1.5px solid rgba(109,191,255,.38);color:#85e4ff;font-weight:800;font-size:.95rem;
-}
-.settings .mini.on{background:#85e4ff;color:#061e58;border-color:#85e4ff}
-
-#footer{
-  position:fixed;left:0;right:23rem;bottom:1.2rem;margin:0;padding:0;z-index:2;
-  display:-webkit-box;display:-webkit-flex;display:flex;
-  -webkit-flex-direction:column;flex-direction:column;
-  -webkit-align-items:center;align-items:center;gap:.45rem;
-  text-align:center;color:#d7e2ff;font-size:.95rem;font-weight:700;pointer-events:none;
-}
-#footer a{pointer-events:auto;color:#85e4ff;text-decoration:none}
-#footer b{font-weight:800}
-.footer-links{
-  display:-webkit-box;display:-webkit-flex;display:flex;
-  -webkit-flex-wrap:wrap;flex-wrap:wrap;
-  -webkit-justify-content:center;justify-content:center;gap:.4rem;
-}
-.footer-links a{
-  display:inline-block;padding:.25rem .65rem;border:1px solid rgba(109,191,255,.38);
-  border-radius:999px;background:rgba(6,30,88,.82);
-}
-.footer-icon{width:1em;height:1em;vertical-align:-.16em;margin-inline-end:.35rem;fill:currentColor}
-.store-brand{font-size:1.3rem;color:#fff;text-shadow:0 0 14px rgba(57,207,255,.45)}
-
-#wrap,#out,#state,#ramBox,#spin{display:none!important}
-body.running #splash,body.done #splash,body.fail #splash{display:none!important}
-body.running #loader,body.done #loader,body.fail #loader{display:-webkit-box;display:-webkit-flex;display:flex}
-
-/* ===== UI: narrow screens - options move below the main card instead of disappearing ===== */
-@media (max-width:1100px){
-  .wrap{padding:1.1rem 1.4rem 1.4rem}
-  .settings{position:static;width:min(860px,100%);margin:1rem auto 0;border:2px solid rgba(109,191,255,.38);border-radius:22px}
-  .ver-pill{right:1rem}
-  #footer{position:static;margin-top:1rem}
-  .home-title{font-size:2.6rem}
-}
-
-/* ===== UI: large TVs (1080p) - bigger cards so the title stays on one line ===== */
-@media (min-width:1500px) and (min-height:781px){
-  #homeCard,#homeInfo,#loader .postjb-card,#loaderInfo{width:min(1040px,100%)}
-  #homeCard{padding:2.1rem 3rem 1.9rem}
-  #loader .postjb-card{padding:1.9rem 3rem 1.8rem}
-  .home-title{font-size:4.5rem}
-  .home-div i{width:180px}
-  .startrow,#status.pill-run,#statusMsg .pill-run,#successMsg{max-width:42rem}
-  #run,#status.pill-run,#statusMsg .pill-run{font-size:2.5rem;padding:1.2rem 3.6rem}
-  #successMsg{font-size:2.6rem;padding:1.15rem 3.6rem}
-  #elapsedMsg,#msg{font-size:2.1rem}
-  .hi-chip{font-size:1.3rem;padding:.58rem 1.3rem}
-  .rstep{font-size:1.12rem;padding:.45rem 1.1rem}
-}
-
-/* ===== UI: short TV screens - keep everything on one screen without scrolling ===== */
-@media (min-width:1101px) and (max-height:780px){
-  .wrap{padding-top:1rem;padding-bottom:2.4rem}
-  #homeCard{padding:1.35rem 2.4rem 1.2rem}
-  #loader .postjb-card{padding:1.15rem 2.4rem 1.1rem}
-  .home-deco{margin-bottom:.65rem}
-  .home-title{font-size:3.5rem}
-  .home-div{margin-top:.5rem}
-  .startrow{margin:.25rem auto .5rem}
-  #run{font-size:2.05rem;padding:.85rem 3.4rem}
-  #sub{margin-top:.55rem}
-  #homeInfo,#loaderInfo{margin-top:.8rem;padding:.8rem 1.6rem .75rem}
-  #status.pill-run,#statusMsg .pill-run{font-size:2.05rem;padding:.8rem 3.4rem;margin:.1rem auto .6rem}
-  #successMsg{font-size:2.1rem;padding:.75rem 3.4rem}
-  #elapsedMsg{font-size:1.7rem;margin:.5rem 0 .1rem}
-  #msg{font-size:1.7rem;margin:.05rem auto .4rem}
-  .rstep{padding:.3rem .85rem;font-size:.98rem}
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>WebKitty</title>
+    <meta name="description"
+        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05." />
+    <meta name="author" content="ArabPixel">
+    <meta name="keywords"
+        content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, WebKitty, PSFree Enhanced, cssfontface, lapse, netctrl, slopkit, relapse">
 
 
-.recent-head{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;gap:.5rem;margin:1.15rem 0 .45rem}
-.recent-head .label.slim{margin:0}
-.recent-head .mini{cursor:pointer;-webkit-user-select:none;user-select:none}
-.history{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:0;margin:.35rem 0 0}
-.hrow{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:.42rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.92rem}
-.hrow:last-child{border:0}
-.hrow .ok{color:#7dffb3}.hrow .fail{color:#ff8a8a}.hrow .hang{color:#ffc857}
-.hrow .hmeta{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:.1rem;min-width:0}
-.hrow .hdate{display:block;font-weight:600;color:#c3d2f5;font-variant-numeric:tabular-nums;font-size:.82rem}
-.hrow .hdur{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:800}
-#historyEmpty{margin:.35rem 0 0;color:#c3d2f5;font-size:.9rem}
-#historyEmpty[hidden]{display:none!important}
-.settings .mini.model-pick.on{background:#85e4ff;color:#061e58;border-color:#85e4ff}
-#runSteps{display:none}
-body.running #runSteps,body.done #runSteps{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.6rem;margin:.3rem 0 0}
-body.fail #runSteps{display:none!important}
-.rstep{padding:.38rem .95rem;border-radius:999px;font-size:1.02rem;font-weight:700;border:1px solid rgba(255,255,255,.22);color:#c3d2f5;background:rgba(18,57,168,.35)}
-.rstep.active{border-color:#85e4ff;color:#85e4ff;background:#061e58;font-weight:700}
-.rstep.done{border-color:#5fe39a;color:#5fe39a;background:rgba(20,90,55,.45)}
+    <!-- Facebook / Discord / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="WebKitty">
+    <meta property="og:description"
+        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05.">
+    <meta property="og:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
+    <meta property="og:url" content="http://webkitty.arabpixel.net">
 
-/* Technosara */
-body{
-  font-family:Tahoma,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  color:#fff;
-  background:radial-gradient(ellipse at 18% 0%,#0649bd 0%,#052784 38%,#03145a 68%,#020932 100%) fixed;
-}
-#homeCard,#homeInfo,#loader .postjb-card,#loaderInfo,.settings{
-  background:linear-gradient(145deg,rgba(12,57,126,.92),rgba(3,22,69,.96));
-  border-radius:16px;
-  box-shadow:0 12px 30px rgba(0,8,40,.28),inset 0 1px 0 rgba(200,238,255,.1);
-}
-.settings{border-radius:0;text-align:right}
-.ver-pill{
-  background:linear-gradient(135deg,#0751ad,#086bba);
-  color:white;
-  border:1px solid rgba(139,220,255,.45);
-}
-.home-title{color:white}
-.home-title .wk{color:#85e4ff;-webkit-text-fill-color:#85e4ff}
-.home-div i{background:linear-gradient(90deg,transparent,#39cfff,transparent)}
-</style>
-</head>
-<body>
-<div class="bg-decoration" aria-hidden="true">
-  <svg class="ps-wave ps-wave-back" viewBox="0 0 1280 720" preserveAspectRatio="none" focusable="false">
-    <defs>
-      <linearGradient id="wave-back-fill" x1="0" y1="0" x2="0.2" y2="1">
-        <stop offset="0" stop-color="#117aff" stop-opacity="0.65"/>
-        <stop offset="0.45" stop-color="#0649f5" stop-opacity="0.3"/>
-        <stop offset="1" stop-color="#073acb" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="wave-back-edge">
-        <stop stop-color="#1787ff" stop-opacity="0"/>
-        <stop offset="0.65" stop-color="#279bff" stop-opacity="0.65"/>
-        <stop offset="1" stop-color="#155aff" stop-opacity="0.2"/>
-      </linearGradient>
-    </defs>
-    <path d="M-80 450 C220 285 390 440 660 310 S1050 125 1360 115 L1360 305 C1000 305 650 505 320 580 S70 625-80 650Z" fill="url(#wave-back-fill)"/>
-    <path d="M-80 450 C220 285 390 440 660 310 S1050 125 1360 115" fill="none" stroke="url(#wave-back-edge)" stroke-width="1.5"/>
-  </svg>
-  <svg class="ps-wave" viewBox="0 0 1280 720" preserveAspectRatio="none" focusable="false">
-    <defs>
-      <linearGradient id="wave-main-fill" x1="0" y1="0" x2="0.12" y2="1">
-        <stop stop-color="#0872ff" stop-opacity="0.1"/>
-        <stop offset="0.48" stop-color="#0755ff" stop-opacity="0.38"/>
-        <stop offset="0.76" stop-color="#087fff" stop-opacity="0.6"/>
-        <stop offset="1" stop-color="#35dfff" stop-opacity="0.08"/>
-      </linearGradient>
-      <linearGradient id="wave-main-edge">
-        <stop stop-color="#158bff" stop-opacity="0.2"/>
-        <stop offset="0.43" stop-color="#67f4ff"/>
-        <stop offset="0.7" stop-color="#28bbff" stop-opacity="0.85"/>
-        <stop offset="1" stop-color="#0960ff" stop-opacity="0.3"/>
-      </linearGradient>
-    </defs>
-    <path d="M-80 600 C180 535 370 490 570 400 S930 95 1360 35 L1360 210 C1070 85 955 175 800 315 S580 505 380 465 S90 470-80 600Z" fill="url(#wave-main-fill)"/>
-    <path d="M-80 600 C180 535 370 490 570 400 S930 95 1360 35" fill="none" stroke="url(#wave-main-edge)" stroke-width="7" opacity="0.08"/>
-    <path d="M-80 600 C180 535 370 490 570 400 S930 95 1360 35" fill="none" stroke="url(#wave-main-edge)" stroke-width="1.6"/>
-  </svg>
-  <svg class="ps-wave ps-wave-front" viewBox="0 0 1280 720" preserveAspectRatio="none" focusable="false">
-    <defs>
-      <linearGradient id="wave-front-fill" x1="0" y1="0" x2="0" y2="1">
-        <stop stop-color="#19cfff" stop-opacity="0.5"/>
-        <stop offset="0.25" stop-color="#0869ff" stop-opacity="0.35"/>
-        <stop offset="1" stop-color="#0840e8" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="wave-front-edge">
-        <stop stop-color="#c0faff" stop-opacity="0.9"/>
-        <stop offset="0.22" stop-color="#3de8ff"/>
-        <stop offset="0.6" stop-color="#4cbbff" stop-opacity="0.3"/>
-        <stop offset="1" stop-color="#1664ff" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <path d="M-80 355 C170 295 350 425 540 440 S850 230 1060 190 S1250 210 1360 250 L1360 320 C1050 200 850 340 635 460 S230 405-80 420Z" fill="url(#wave-front-fill)"/>
-    <path d="M-80 355 C170 295 350 425 540 440 S850 230 1060 190 S1250 210 1360 250" fill="none" stroke="url(#wave-front-edge)" stroke-width="6" opacity="0.12"/>
-    <path d="M-80 355 C170 295 350 425 540 440 S850 230 1060 190 S1250 210 1360 250" fill="none" stroke="url(#wave-front-edge)" stroke-width="1.8"/>
-  </svg>
-</div>
-<script>window.__wobAutoStart=false;</script>
-<script>
-window.__fbShowWelcomeNow = function () {
-  // Welcome splash removed; keep the hook safe for any caller.
-  try {
-    if (typeof window.__fbOnDone === 'function') window.__fbOnDone();
-    else document.body.className = 'done';
-  } catch (e) {}
-};
-window.jailbreakSuccess = function () {
-  try { sessionStorage.setItem('fb_jb_done', '1'); } catch (e) {}
-  try {
-    if (typeof window.__fbOnDone === 'function') {
-      window.__fbOnDone();
-      return;
-    }
-  } catch (e) {}
-  try { document.body.className = 'done'; } catch (e2) {}
-};
-</script>
-<script>try{document.title='هاست جیلبریک PS4 9.00 تا 14.05';}catch(e){}</script>
-<div class="wrap">
-  <div class="ver-pill" id="appVer">9.00-14.05</div>
-
-  <div id="splash" aria-hidden="false">
-    <main class="main">
-      <section class="hero card home-panel" id="homeCard">
-        <div class="home-deco" aria-hidden="true">
-          <div class="home-title"><span class="wk">PS4</span> جیلبریک 9.00 تا 14.05</div>
-          <div class="home-div">
-            <i></i>
-            <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-              <rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="#ffe566"/>
-              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="#ffe566" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="12" cy="15.3" r="1.6" fill="#fff"/>
-              <rect x="11.3" y="15.8" width="1.4" height="3" rx=".7" fill="#fff"/>
-            </svg>
-            <i></i>
-          </div>
-        </div>
-        <div class="startrow">
-          <button id="run" type="button">شروع</button>
-        </div>
-        <p id="sub" aria-live="polite">برای شروع، دکمهٔ «شروع» را بزنید.</p>
-      </section>
-
-      <section class="card home-info" id="homeInfo" aria-label="اطلاعات کنسول">
-        <p class="label">کنسول</p>
-        <div class="hi-row">
-          <div class="hi-chip"><span class="k">مدل</span><b id="hiModel">-</b></div>
-          <div class="hi-chip"><span class="k">فریمور</span><b id="hiFw">-</b></div>
-          <div class="hi-chip"><span class="k">زنجیره</span><b id="hiChain">-</b></div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <main id="loader" hidden>
-    <section class="hero card center postjb-card home-panel">
-      <div class="home-deco" aria-hidden="true">
-        <div class="home-title" id="titleMsg"><span class="wk">PS4</span> جیلبریک 9.00 تا 14.05</div>
-        <div class="home-div">
-          <i></i>
-          <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-            <rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="#ffe566"/>
-            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="#ffe566" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="12" cy="15.3" r="1.6" fill="#fff"/>
-            <rect x="11.3" y="15.8" width="1.4" height="3" rx=".7" fill="#fff"/>
-          </svg>
-          <i></i>
-        </div>
-      </div>
-      <p class="pill-run" id="status" aria-live="polite">در حال آماده‌سازی...</p>
-      <div id="runSteps" aria-label="روند اجرا">
-        <span class="rstep" data-step="1">۱. آماده‌سازی</span>
-        <span class="rstep" data-step="2">۲. اجرای جیلبریک</span>
-        <span class="rstep" data-step="3">۳. انجام شد</span>
-      </div>
-      <p id="elapsedMsg">۰ ثانیه</p>
-      <p id="msg" aria-live="polite">انجام شد</p>
-      <div id="successMsg" aria-live="polite">جیلبریک با موفقیت انجام شد</div>
-      <div id="failMsg" aria-live="polite">اجرای جیلبریک ناموفق بود؛ صفحه را تازه‌سازی کنید و دوباره تلاش کنید.</div>
-    </section>
-
-    <section class="card postjb-info" id="loaderInfo" aria-label="اطلاعات پی‌لود و کنسول">
-      <p class="label">پی‌لودها</p>
-      <div id="payloadList" class="hi-row">
-        <div id="plGoldhen" class="hi-chip off"><span class="k">GoldHEN</span><b id="plGoldhenTag">در انتظار</b></div>
-      </div>
-      <p class="label">کنسول</p>
-      <div class="hi-row postjb-meta">
-        <div class="hi-chip"><span class="k">مدل</span><b id="ldModel">-</b></div>
-        <div class="hi-chip"><span class="k">فریمور</span><b id="ldFw">-</b></div>
-        <div class="hi-chip"><span class="k">زنجیره</span><b id="ldChain">-</b></div>
-      </div>
-    </section>
-  </main>
-
-  <section class="settings card" id="settingsPanel" aria-label="تنظیمات">
-    <p class="label">تنظیمات</p>
-    <p class="label slim">پی‌لود</p>
-    <div class="opt" id="payloadTile">
-      <span class="t">GoldHEN</span>
-      <span class="d" id="payloadVer">v2.4b19</span>
-    </div>
-    <p class="hint" id="payloadHint">GoldHEN برای فریمور 9.00 تا 14.05</p>
-    <div class="recent-head">
-      <p class="label slim">سوابق اجرا</p>
-      <span class="mini" id="historyClear" tabindex="0" role="button">پاک‌کردن سوابق</span>
-    </div>
-    <div id="historyList" class="history"></div>
-    <p class="hint" id="historyEmpty">هنوز اجرایی ثبت نشده است.</p>
-  </section>
-
-  <footer id="footer" dir="rtl">
-    <b class="store-brand">فروشگاه تکنوسرا</b>
-    <nav class="footer-links" aria-label="راه‌های ارتباط با تکنوسرا">
-      <a href="https://t.me/nullexceptionhandler" target="_blank" rel="noopener noreferrer">
-        <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.35-4.15 2.95-6.5 7.5-6.5s7.15 2.35 7.5 6.5H4.5Z"/></svg>
-        پشتیبانی هاست: <span dir="ltr">@nullexceptionhandler</span>
-      </a>
-      <a href="https://t.me/technosara443" target="_blank" rel="noopener noreferrer" dir="ltr">
-        <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.2 18.5 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5 1.2 12c-1-.3-1-1 .2-1.5L20.2 3c.9-.3 1.7.2 1.5 1.2Z"/></svg>
-        @technosara443
-      </a>
-      <a href="https://technosara.com/" target="_blank" rel="noopener noreferrer" dir="ltr">
-        <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.9 12h18.2M12 2.75c2.25 2.45 3.4 5.55 3.4 9.25s-1.15 6.8-3.4 9.25C9.75 18.8 8.6 15.7 8.6 12s1.15-6.8 3.4-9.25Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        technosara.com
-      </a>
-    </nav>
-    <b>توسعه‌دهنده: <a href="https://github.com/X-F1REBALL-X" target="_blank" rel="noopener noreferrer">X-F1REBALL-X</a></b>
-  </footer>
-</div>
-
-<div id="wrap" style="display:none"><div id="state"></div><div id="out"></div></div>
-<div id="ramBox" style="display:none"></div>
-<div id="spin"></div>
-
-<script>
-(function(){
-  var PAYLOAD = 'GoldHEN v2.4b19';
-  var CHAIN = 'Afterglow';
-  function isFw1404() {
-    var ua = navigator.userAgent || '';
-    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
-    if (!m) return false;
-    var minor = parseInt(m[2], 16).toString(16);
-    if (minor.length < 2) minor = '0' + minor;
-    return (m[1] + '.' + minor) === '14.04';
-  }
-  function isFw1405() {
-    var ua = navigator.userAgent || '';
-    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
-    if (!m) return false;
-    var minor = parseInt(m[2], 16).toString(16);
-    if (minor.length < 2) minor = '0' + minor;
-    return (m[1] + '.' + minor) === '14.05';
-  }
-  function alreadyDone() {
-    try { return sessionStorage.getItem('fb_jb_done') === '1'; } catch (e) { return false; }
-  }
-  var b = document.getElementById('run');
-  var elapsedMsgEl = document.getElementById('elapsedMsg');
-  var msgEl = document.getElementById('msg');
-  var successMsgEl = document.getElementById('successMsg');
-  var failMsgEl = document.getElementById('failMsg');
-  var statusEl = document.getElementById('status');
-  var splash = document.getElementById('splash');
-  var loader = document.getElementById('loader');
-  if (!b) return;
-
-  var KEY = 'fb-started';
-  var COUNT = 'fb-auto-n';
-  var AUTOKEY = 'ps4jb-autostart';
-  var MODELKEY = 'ps4jb-model';
-  var IPKEY = 'ps4jb-ip';
-  try { localStorage.removeItem(AUTOKEY); } catch (e) {}
-  function autoEnabled() { return false; }
-  var LIMIT = 10;
-  var starting = false;
-  var elapsedTimer = 0;
-  var elapsedStart = 0;
-
-  var elapsedFrozen = false;
-  var elapsedFinalMs = 0;
-  var HISTORY_KEY = 'ps4jb-run-history';
-  function formatElapsed(ms) {
-    var sec = Math.floor(Math.max(0, +ms) / 1000);
-    return sec + ' ثانیه';
-  }
-  function formatLocalDateTime(ms) {
-    var d = new Date(typeof ms === 'number' ? ms : Date.now());
-    function p(n) { return (n < 10 ? '0' : '') + n; }
-    return p(d.getMonth() + 1) + '-' + p(d.getDate())
-      + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
-  }
-  function paintElapsed(str) {
-    if (elapsedMsgEl) elapsedMsgEl.textContent = str || '';
-  }
-  function startElapsed() {
-    if (elapsedFrozen) return;
-    if (elapsedStart && elapsedTimer) return;
-    elapsedFrozen = false;
-    elapsedFinalMs = 0;
-    elapsedStart = Date.now();
-    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
-    if (isFw1405()) {
-      clearAuto();
-      try { sessionStorage.removeItem('x1408s_try'); } catch (e1405) {}
-      try { sessionStorage.setItem('fb_1405_run_once', '1'); } catch (eR) {}
-      location.replace('1405/index.html');
-      return;
-    }
-    if (isFw1404()) {
-      paintElapsed('');
-      return;
-    }
-    paintElapsed(formatElapsed(0));
-    elapsedTimer = setInterval(function () {
-      if (!elapsedStart || elapsedFrozen) return;
-      paintElapsed(formatElapsed(Date.now() - elapsedStart));
-    }, 1000);
-  }
-  function freezeElapsed() {
-    if (elapsedFrozen) return;
-    if (!elapsedStart) return;
-    elapsedFrozen = true;
-    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
-    elapsedFinalMs = Math.max(0, Date.now() - elapsedStart);
-    paintElapsed(formatElapsed(elapsedFinalMs));
-  }
-  function stopElapsed() {
-    if (elapsedFrozen) {
-      paintElapsed(formatElapsed(elapsedFinalMs || 0));
-      return;
-    }
-    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
-    if (elapsedStart) paintElapsed(formatElapsed(Date.now() - elapsedStart));
-  }
-
-  function setRunStep(step) {
-    try {
-      var box = document.getElementById('runSteps');
-      if (!box) return;
-      var spans = box.getElementsByTagName('span');
-      for (var i = 0; i < spans.length; i++) {
-        var n = parseInt(spans[i].getAttribute('data-step'), 10);
-        if (n < step) spans[i].className = 'rstep done';
-        else if (n === step) spans[i].className = (step === 3) ? 'rstep done' : 'rstep active';
-        else spans[i].className = 'rstep';
-      }
-    } catch (e) {}
-  }
-  window.__fbSetStep = setRunStep;
-
-  window.__fbStartElapsed = function () {
-    try {
-      elapsedFrozen = false;
-      elapsedFinalMs = 0;
-      elapsedStart = 0;
-      if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
-      startElapsed();
-      if (statusEl) statusEl.textContent = 'لطفاً منتظر بمانید...';
-      setRunStep(2);
-    } catch (e) {}
-  };
-
-  function loadHistory() {
-    try {
-      var raw = localStorage.getItem(HISTORY_KEY) || '[]';
-      var arr = JSON.parse(raw);
-      return Array.isArray(arr) ? arr : [];
-    } catch (e) { return []; }
-  }
-  function saveHistoryEntry(entry) {
-    var arr = loadHistory();
-    if (entry && !entry.ts) entry.ts = Date.now();
-    arr.unshift(entry);
-    if (arr.length > 12) arr = arr.slice(0, 12);
-    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(arr)); } catch (e) {}
-    renderHistory();
-  }
-  function recordRun(result) {
-    var ms = elapsedFinalMs || (elapsedStart ? (Date.now() - elapsedStart) : 0);
-    var fw = '-';
-    try {
-      var el = document.getElementById('hiFw');
-      if (el && el.textContent) fw = el.textContent;
-    } catch (e) {}
-    saveHistoryEntry({
-      ts: Date.now(),
-      chain: CHAIN || 'Afterglow',
-      fw: fw,
-      result: result,
-      ms: ms,
-      duration: formatElapsed(ms)
-    });
-  }
-  function renderHistory() {
-    var list = document.getElementById('historyList');
-    var empty = document.getElementById('historyEmpty');
-    if (!list) return;
-    var arr = loadHistory();
-    list.innerHTML = '';
-    if (!arr.length) {
-      if (empty) empty.hidden = false;
-      return;
-    }
-    if (empty) empty.hidden = true;
-    for (var i = 0; i < Math.min(arr.length, 6); i++) {
-      var e = arr[i];
-      var row = document.createElement('div');
-      row.className = 'hrow';
-      var left = document.createElement('span');
-      left.className = 'hmeta';
-      if (e.ts) {
-        var ds = document.createElement('span');
-        ds.className = 'hdate';
-        ds.textContent = formatLocalDateTime(e.ts);
-        left.appendChild(ds);
-      }
-      var right = document.createElement('span');
-      var cls = e.result === 'ok' ? 'ok' : 'fail';
-      right.className = cls + ' hdur';
-      var dur = e.duration || (e.ms != null ? formatElapsed(e.ms) : '');
-      right.textContent = (e.result === 'ok' ? 'موفق' : 'ناموفق') + (dur ? ('  ' + dur) : '');
-      row.appendChild(left);
-      row.appendChild(right);
-      list.appendChild(row);
-    }
-  }
-  window.__fbRecordRun = recordRun;
-
-  function clearHistory() {
-    try { localStorage.setItem(HISTORY_KEY, '[]'); } catch (e) {}
-    renderHistory();
-  }
-  (function bindHistoryClear() {
-    var btn = document.getElementById('historyClear');
-    if (!btn) return;
-    function go() { if (!window.confirm || window.confirm('سوابق اجرا پاک شوند؟')) clearHistory(); }
-    btn.onclick = go;
-    btn.onkeydown = function (e) {
-      var k = e.keyCode || e.which;
-      if (k === 13 || k === 32) { go(); if (e.preventDefault) e.preventDefault(); }
-    };
-  })();
-
-  function setText(id, v) {
-    var el = document.getElementById(id);
-    if (el) el.textContent = v || '-';
-  }
-
-  function cookieGet(name) {
-    try {
-      var parts = String(document.cookie || '').split(';');
-      for (var i = 0; i < parts.length; i++) {
-        var p = parts[i].replace(/^\s+/, '');
-        if (p.indexOf(name + '=') === 0) return decodeURIComponent(p.slice(name.length + 1));
-      }
-    } catch (e) {}
-    return '';
-  }
-  function cookieSet(name, val) {
-    var s = name + '=' + encodeURIComponent(val) + '; path=/; max-age=31536000';
-    try { if (location.protocol === 'https:') s += '; Secure'; } catch (e) {}
-    try { document.cookie = s; } catch (e2) {}
-  }
-  function qsGet(name) {
-    try {
-      var q = location.search || '';
-      if (q.charAt(0) === '?') q = q.slice(1);
-      if (!q) return '';
-      var parts = q.split('&');
-      for (var i = 0; i < parts.length; i++) {
-        var kv = parts[i].split('=');
-        var k = kv[0] || '';
-        try { k = decodeURIComponent(k); } catch (e0) {}
-        if (k === name) {
-          var v = kv.length > 1 ? kv.slice(1).join('=') : '';
-          try { return decodeURIComponent(v); } catch (e1) { return v; }
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="WebKitty">
+    <meta name="twitter:description"
+        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05.">
+    <meta name="twitter:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
+    <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" id="main-stylesheet" href="">
+    <link rel="stylesheet" id="color-stylesheet" href="">
+    <style>
+        /* Internet connectivity indicator (independent of WebKitty themes) */
+        #internetStatus {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            color: #9ca3af !important;
+            line-height: 1;
+            transition: color 180ms ease;
         }
-      }
-    } catch (e) {}
-    return '';
-  }
-  function qsSet(model, ip) {
-    try {
-      var q = location.search || '';
-      if (q.charAt(0) === '?') q = q.slice(1);
-      var map = {};
-      if (q) {
-        var parts = q.split('&');
-        for (var i = 0; i < parts.length; i++) {
-          if (!parts[i]) continue;
-          var kv = parts[i].split('=');
-          var k = kv[0] || '';
-          try { k = decodeURIComponent(k); } catch (e0) {}
-          var v = kv.length > 1 ? kv.slice(1).join('=') : '';
-          try { v = decodeURIComponent(v); } catch (e1) {}
-          map[k] = v;
+        #internetStatus svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+            stroke: currentColor;
         }
-      }
-      if (model) map.m = model; else if (model === '') delete map.m;
-      if (ip) map.ip = ip; else if (ip === '') delete map.ip;
-      var out = [];
-      for (var k2 in map) {
-        if (!Object.prototype.hasOwnProperty.call(map, k2)) continue;
-        out.push(encodeURIComponent(k2) + '=' + encodeURIComponent(map[k2]));
-      }
-      var search = out.length ? ('?' + out.join('&')) : '';
-      history.replaceState(null, '', location.pathname + search + (location.hash || ''));
-    } catch (e) {}
-  }
-  var IDB_NAME = 'ps4jb';
-  var IDB_STORE = 'kv';
-  function idbOpen(cb) {
-    try {
-      if (isFw1404() || !window.indexedDB) { cb(null); return; }
-      var req = indexedDB.open(IDB_NAME, 1);
-      req.onupgradeneeded = function (e) {
-        var db = e.target.result;
-        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
-      };
-      req.onsuccess = function (e) { cb(e.target.result); };
-      req.onerror = function () { cb(null); };
-    } catch (e) { cb(null); }
-  }
-  function idbSet(key, val) {
-    idbOpen(function (db) {
-      if (!db) return;
-      try {
-        var tx = db.transaction(IDB_STORE, 'readwrite');
-        tx.objectStore(IDB_STORE).put(String(val || ''), key);
-      } catch (e) {}
-    });
-  }
-  function idbGet(key, cb) {
-    idbOpen(function (db) {
-      if (!db) { cb(''); return; }
-      try {
-        var tx = db.transaction(IDB_STORE, 'readonly');
-        var r = tx.objectStore(IDB_STORE).get(key);
-        r.onsuccess = function () { cb(r.result ? String(r.result) : ''); };
-        r.onerror = function () { cb(''); };
-      } catch (e) { cb(''); }
-    });
-  }
-  function normalizeModel(v) {
-    if (!v) return '';
-    v = String(v);
-    try { v = decodeURIComponent(v); } catch (e) {}
-    v = v.replace(/\s+/g, ' ').trim();
-    if (v === 'Fat' || v === 'Slim' || v === 'Pro') return v;
-    var pipe = /^(CUH-[A-Z0-9]+)\|(Fat|Slim|Pro)$/i.exec(v);
-    if (pipe) return pipe[1].toUpperCase() + '|' + pipe[2];
-    var spaced = /^(CUH-[A-Z0-9]+)\s*[--\-]?\s*(Fat|Slim|Pro)$/i.exec(v);
-    if (spaced) return spaced[1].toUpperCase() + '|' + spaced[2];
-    var only = /(CUH-?[A-Z0-9]+)/i.exec(v);
-    if (only) {
-      var code = only[1].toUpperCase().replace(/^CUH(?!-)/, 'CUH-');
-      var k = (typeof kindFromCuh === 'function') ? kindFromCuh(code) : '';
-      return k ? (code + '|' + k) : code;
-    }
-    return '';
-  }
-  function kindFromCuh(code) {
-    var m = /CUH-?(\d{2})/i.exec(String(code || ''));
-    if (!m) return '';
-    var n = parseInt(m[1], 10);
-    if (n >= 70) return 'Pro';
-    if (n >= 20) return 'Slim';
-    if (n >= 10) return 'Fat';
-    return '';
-  }
-  function displayModel(v) {
-    if (!v) return '';
-    if (v === 'Fat' || v === 'Slim' || v === 'Pro') return v;
-    var pipe = /^(CUH-[A-Z0-9]+)\|(Fat|Slim|Pro)$/i.exec(v);
-    if (pipe) return pipe[1].toUpperCase() + ' - ' + pipe[2];
-    var spaced = /^(CUH-[A-Z0-9]+)\s+(Fat|Slim|Pro)$/i.exec(v);
-    if (spaced) return spaced[1].toUpperCase() + ' - ' + spaced[2];
-    var only = /^(CUH-[A-Z0-9]+)$/i.exec(v);
-    if (only) {
-      var code = only[1].toUpperCase();
-      var k = kindFromCuh(code);
-      return k ? (code + ' - ' + k) : code;
-    }
-    return String(v);
-  }
-  function cachedModel() {
-    try {
-      var v = normalizeModel(localStorage.getItem(MODELKEY) || '');
-      if (v) return v;
-    } catch (e) {}
-    return normalizeModel(cookieGet(MODELKEY));
-  }
-  function syncPersistUrl() {
-    var m = cachedModel() || '';
-    var ip = '';
-    try { ip = window.__fbIp || localStorage.getItem(IPKEY) || ''; } catch (e) { ip = window.__fbIp || ''; }
-    if (!ip) ip = cookieGet(IPKEY) || '';
-    qsSet(m || null, ip || null);
-  }
-  function saveModel(kind) {
-    var v = normalizeModel(kind);
-    if (!v) return;
-    try { localStorage.setItem(MODELKEY, v); } catch (e) {}
-    cookieSet(MODELKEY, v);
-    idbSet(MODELKEY, v);
-    syncPersistUrl();
-    detectInfo();
-  }
-  function saveIp(ip) {
-    if (!ip || ip === '-' || ip === '0.0.0.0' || String(ip).indexOf('127.') === 0) return;
-    try { localStorage.setItem(IPKEY, ip); } catch (e) {}
-    cookieSet(IPKEY, ip);
-    idbSet(IPKEY, ip);
-    window.__fbIp = ip;
-    syncPersistUrl();
-    detectInfo();
-  }
-  window.__fbSaveModel = saveModel;
-  window.__fbSaveIp = saveIp;
-  (function loadPersisted() {
-    var m = cachedModel();
-    var ip = '';
-    try { ip = localStorage.getItem(IPKEY) || ''; } catch (e) {}
-    if (!ip) ip = cookieGet(IPKEY) || '';
-    if (!m) {
-      var um = normalizeModel(qsGet('m'));
-      if (um) {
-        try { localStorage.setItem(MODELKEY, um); } catch (e1) {}
-        cookieSet(MODELKEY, um);
-        idbSet(MODELKEY, um);
-        m = um;
-      }
-    }
-    if (!ip) {
-      var uip = qsGet('ip');
-      if (uip && uip !== '0.0.0.0' && String(uip).indexOf('127.') !== 0) {
-        try { localStorage.setItem(IPKEY, uip); } catch (e2) {}
-        cookieSet(IPKEY, uip);
-        idbSet(IPKEY, uip);
-        ip = uip;
-      }
-    }
-    if (ip) window.__fbIp = ip;
-    if (!m) {
-      idbGet(MODELKEY, function (vm) {
-        vm = normalizeModel(vm);
-        if (!vm || cachedModel()) return;
-        try { localStorage.setItem(MODELKEY, vm); } catch (e3) {}
-        cookieSet(MODELKEY, vm);
-        detectInfo();
-      });
-    }
-    if (!ip) {
-      idbGet(IPKEY, function (vi) {
-        if (!vi || window.__fbIp) return;
-        if (vi === '0.0.0.0' || String(vi).indexOf('127.') === 0) return;
-        try { localStorage.setItem(IPKEY, vi); } catch (e4) {}
-        cookieSet(IPKEY, vi);
-        window.__fbIp = vi;
-        detectInfo();
-      });
-    }
-  })();
+        #internetStatus.is-online { color: #22c55e !important; }
+        #internetStatus.is-offline { color: #ef4444 !important; }
+    </style>
+    <script>
+        // Prevent "Theme Flash" by applying the href before the body renders
+        var savedTheme = localStorage.getItem('theme') || "index";
+        var savedColor = localStorage.getItem('color') || "default";
+        if (savedTheme) {
+            document.getElementById('main-stylesheet').setAttribute('href', './includes/css/layouts/' + savedTheme + '.css');
+        }
+        if (savedColor) {
+            document.getElementById('color-stylesheet').setAttribute('href', './includes/css/colors/' + savedColor + '.css');
+        }
+        var rtlLangs = ["ar", "fa"];
+        if (rtlLangs.indexOf(localStorage.getItem('language')) !== -1)
+            document.dir = "rtl";
+        else
+            document.dir = "ltr";
 
-  function detectInfo() {
-    var ua = navigator.userAgent || '';
-    var fw = '-';
-    var model = '-';
-    var m = /PlayStation\s*4[\/\s]+(\d+\.\d+)/i.exec(ua);
-    if (m) { fw = m[1]; model = 'PlayStation 4'; }
-    else if (/PlayStation\s*4/i.test(ua)) { model = 'PlayStation 4'; }
-    else if (/PlayStation\s*5/i.test(ua)) {
-      model = 'PlayStation 5';
-      var m5 = /PlayStation\s*5[\/\s]+(\d+\.\d+)/i.exec(ua);
-      if (m5) fw = m5[1];
-    }
-    var kind = cachedModel();
-    if (kind) model = displayModel(kind) || kind;
-    else if (!model || model === '-') model = 'PlayStation 4';
-    CHAIN = isFw1405() ? 'FontFace' : (isFw1404() ? 'AF_UNIX' : 'Afterglow');
-    setText('hiModel', model);
-    setText('hiFw', fw);
-    setText('hiChain', CHAIN);
-    setText('ldModel', model);
-    setText('ldFw', fw);
-    setText('ldChain', CHAIN);
-    if (fw && fw !== '-') {
-      setText('appVer', '9.00-14.05');
-      var ht = document.querySelector('.home-title');
-      if (ht) ht.innerHTML = '<span class="wk">PS4</span> ' + fw + ' جیلبریک';
-      var tm = document.getElementById('titleMsg');
-      if (tm) tm.innerHTML = '<span class="wk">PS4</span> ' + fw + ' جیلبریک';
-      var ph = document.getElementById('payloadHint');
-      if (ph) ph.textContent = 'GoldHEN برای فریمور ' + fw;
-    }
-  }
-  detectInfo();
-
-  renderHistory();
-
-  (function detectIp() {
-    if (isFw1404() || isFw1405()) return;
-    var RTC = window.RTCPeerConnection || window.webkitRTCPeerConnection;
-    if (!RTC) return;
-    var pc;
-    try {
-      pc = new RTC({ iceServers: [] });
-    } catch (e) { return; }
-    function take(c) {
-      if (!c) return;
-      var m = /([0-9]{1,3}(?:\.[0-9]{1,3}){3})/.exec(c);
-      if (!m) return;
-      var ip = m[1];
-      if (ip === '0.0.0.0' || ip.indexOf('127.') === 0) return;
-      window.__fbIp = ip;
-      detectInfo();
-    }
-    try {
-      pc.createDataChannel('x');
-      pc.onicecandidate = function (ev) {
-        if (ev && ev.candidate && ev.candidate.candidate) take(ev.candidate.candidate);
-      };
-      pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).catch(function () {});
-      setTimeout(function () {
-        try {
-          var s = pc.localDescription && pc.localDescription.sdp;
-          if (s) {
-            var lines = s.split('\n');
-            for (var i = 0; i < lines.length; i++) {
-              if (lines[i].indexOf('c=IN IP4 ') === 0) take(lines[i]);
+        // redirect to http request
+        var goToHttps = localStorage.getItem("dontHTTPS") != "1";
+        var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
+        var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
+        var isCurrentHTTPS = window.location.protocol === 'https:';
+        if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
+            if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
+                window.abortLoading = true;
+                window.location.href = "http://webkitty.arabpixel.net";
+            } else {
+                localStorage.setItem("dontHTTPS", "1");
             }
-          }
-        } catch (e2) {}
-        try { pc.close(); } catch (e3) {}
-      }, 800);
-    } catch (e4) {
-      try { pc.close(); } catch (e5) {}
-    }
-  })();
-
-  function showLoader() {
-    if (splash) { splash.hidden = true; splash.setAttribute('aria-hidden', 'true'); }
-    if (loader) { loader.hidden = false; }
-  }
-
-  function setPayloadTag(tag, cls) {
-    var el = document.getElementById('plGoldhenTag');
-    var chip = document.getElementById('plGoldhen');
-    if (el) el.textContent = tag;
-    if (chip) chip.className = 'hi-chip' + (cls ? (' ' + cls) : ' off');
-  }
-  window.__fbSetPayload = function (ok) {
-    if (ok) setPayloadTag('بارگذاری شد', 'on');
-    else setPayloadTag('ناموفق', 'off');
-  };
-
-  function clearAuto() {
-    try { sessionStorage.removeItem(KEY); } catch (e) {}
-    try { sessionStorage.removeItem(COUNT); } catch (e) {}
-  }
-  function markStarted() {
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-  }
-  function wasStarted() {
-    try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
-  }
-  function autoCount() {
-    try { return parseInt(sessionStorage.getItem(COUNT) || '0', 10) || 0; } catch (e) { return 0; }
-  }
-  function bumpAuto() {
-    var n = autoCount() + 1;
-    try { sessionStorage.setItem(COUNT, String(n)); } catch (e) {}
-    return n;
-  }
-  function applyRetryStyle() {
-    if (!wasStarted()) return;
-    b.textContent = 'تلاش مجدد خودکار';
-    b.className = 'retry';
-    var sub = document.getElementById('sub');
-    if (sub) sub.textContent = 'برای ادامه، دکمهٔ «تلاش مجدد خودکار» را بزنید.';
-    detectInfo();
-  }
-  window.__fbShowRetry = function () { applyRetryStyle(); };
-
-  function startOnce() {
-    if (starting || b.disabled || alreadyDone()) return;
-    if (document.body.className.indexOf('done') >= 0) return;
-    starting = true;
-    b.disabled = true;
-    document.body.className = 'running';
-    showLoader();
-    setPayloadTag('در انتظار', 'off');
-    if (elapsedMsgEl) elapsedMsgEl.textContent = '';
-    if (statusEl) statusEl.textContent = 'در حال آماده‌سازی...';
-    setRunStep(1);
-    /* Timer starts only when the real jailbreak chain begins (__fbStartElapsed). */
-    detectInfo();
-    if (isFw1404()) {
-      window.selectedPayload = 'goldhen';
-      window.__fbRunning1404 = true;
-      window.__fbFail1404Once = 0;
-      try {
-        var rawQuery = location.search || location.hash.slice(1);
-        var origParams = new URLSearchParams(rawQuery);
-        origParams.delete('webhook');
-        origParams.delete('webhook_ck');
-        var origQs = origParams.toString();
-        var origUrl = location.pathname + (origQs ? ((location.search ? '?' : '#') + origQs) : '');
-        var q1404 = new URLSearchParams(rawQuery);
-        q1404.delete('webhook');
-        q1404.delete('webhook_ck');
-        q1404.set('payload', 'goldhen');
-        if (!q1404.has('h1')) q1404.set('h1', '1');
-        if (!q1404.has('repl')) q1404.set('repl', '1');
-        if (!q1404.has('verbose')) q1404.set('verbose', '0');
-        if (!q1404.has('slots')) q1404.set('slots', '5000000');
-        if (!q1404.has('primattempts')) q1404.set('primattempts', '3');
-        var qs1404 = q1404.toString();
-        window.__gr1404Query = qs1404;
-        try {
-          history.replaceState(null, '', location.pathname + (location.search ? '?' : '#') + qs1404);
-        } catch (eR1) {
-          window.__gr1404ReplaceErr = String((eR1 && eR1.message) || eR1);
         }
-        if (location.search.indexOf('slots=') < 0 && location.hash.indexOf('slots=') < 0) {
-          try { location.hash = qs1404; } catch (eR2) {}
+    </script>
+</head>
+
+<body class="bg-gray-900 text-white">
+    <main class="mainContainer">
+        <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700
+            opacity-100">
+            <!-- Header Buttons -->
+            <header class="absolute top-6 left-6 flex space-x-3 rtl:space-x-reverse z-10">
+                <div>
+                    <button onclick="settingsPopup()"
+                        class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                        title="Settings">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                            class="bi bi-gear" viewBox="0 0 16 16">
+                            <path
+                                d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
+                            <path
+                                d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
+                        </svg>
+                    </button>
+                    <button onclick="aboutPopup()"
+                        class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                        title="About">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                            viewBox="0 0 512 512">
+                            <path
+                                d="M256,56C145.72,56,56,145.72,56,256s89.72,200,200,200,200-89.72,200-200S366.28,56,256,56Zm0,82a26,26,0,1,1-26,26A26,26,0,0,1,256,138Zm64,226H200V332h44V244H212V212h64V332h44Z" />
+                        </svg>
+                    </button>
+                    <button onclick="themePopup()"
+                        class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                        title="Theme Customization">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                            <path
+                                d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.71 1.7-1.63 0-.44-.17-.85-.45-1.16-.27-.3-.43-.71-.43-1.15 0-.92.75-1.66 1.67-1.66h2.24c2.8 0 5.07-2.27 5.07-5.07 0-5.25-4.38-9.33-9.7-9.33z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <span id="internetStatus" role="status" aria-label="Checking internet connection"
+                        title="Checking internet connection" aria-live="polite">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M2 12h20"></path>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </span>
+                    <button id="updateCache"
+                        class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
+                        Update Cache
+                    </button>
+                </div>
+            </header>
+
+            <!-- PS Button -->
+            <button id="pslogo">
+                <div id="ps-logo-container"
+                    class="relative group cursor-pointer flex flex-col items-center justify-center p-8 rounded-full bg-white/5 hover:bg-white/10 transition-all duration-300 transform hover:scale-102">
+                    <svg id="ps-logo" class="w-32 h-32 transition-all duration-500 ease-in-out" viewBox="0 0 32 32"
+                        fill="#3B82F6" xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_iconCarrier">
+                            <path
+                                d="M0.69116 21.9548C-0.506476 22.7935 -0.284724 24.2384 2.44769 25.1419C5.18011 26.0455 8.35603 26.2323 11.1505 25.729C11.0707 25.729 11.3102 25.729 11.1505 25.729V22.8774L8.43588 23.8C7.39792 24.1355 6.35997 24.2194 5.32202 23.9677C4.5236 23.7161 4.68328 23.2129 5.64139 22.7935L11.1505 20.7806V17.6774L3.48565 20.4452C2.52754 20.7806 1.56943 21.2839 0.69116 21.9548ZM19.2146 9.37419V17.5097C22.4881 19.1871 25.0431 17.5097 25.0431 13.1484C25.0431 8.70323 23.5261 6.69032 19.1348 5.09677C16.8193 4.25806 14.4241 3.50323 12.0288 3V27.2387L17.6178 29V8.61935C17.6178 7.69677 17.6178 7.02581 18.2565 7.27742C19.1348 7.52903 19.2146 8.45161 19.2146 9.37419ZM29.5941 20.0258C27.2787 19.1871 24.8036 18.8516 22.4083 19.1032C21.0779 19.1906 19.8294 19.5869 18.5759 20.0258V23.2968L23.7656 21.2839C24.8036 20.9484 25.8415 20.8645 26.8795 21.1161C27.6779 21.3677 27.5182 21.871 26.5601 22.2903L18.5759 25.3935V28.5806L29.5941 24.3032C30.3925 23.9677 31.1111 23.5484 31.7499 22.8774C32.3088 22.0387 32.0692 20.8645 29.5941 20.0258Z">
+                            </path>
+                        </g>
+                    </svg>
+                </div>
+            </button>
+            <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text"></h3>
+            <button onclick="clearInterval(autoJbInterval);"
+                class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
+                id="stopAutoJb">
+                Stop Auto Jailbreak
+            </button>
+
+            <div class="compatibilityMessage">
+                <p id="PS4FW" class="text-white/70 text-lg mt-4">-</p>
+                <p id="exploitChainLabel" class="text-white/70 text-lg mb-4">-</p>
+            </div>
+            <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
+                href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
+                <button
+                    class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
+                    payloads using a PayLoader - External link</button>
+            </a>
+
+            <!-- Jailbreak flavor options -->
+            <div id="choosejb-initial" class="bg-gray-800 p-6 rounded-lg shadow-xl text-center">
+                <h3 class="text-xl font-semibold mb-4">Choose your HEN flavor</h3>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 rtl:gap-4 sm:rtl:gap-8">
+                    <label
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto mb-2 sm:mb-0"
+                        id="goldhen-label-initial">
+                        <input type="radio" name="hen" value="GoldHEN" onchange="saveJbFlavor(this.name, this.value)"
+                            class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
+                        <span class="text-lg font-semibold text-white/90 select-none">GoldHEN</span>
+                    </label>
+                    <label id="PS4HEN-label-initial"
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
+                        <input type="radio" name="hen" value="PS4HEN" onchange="saveJbFlavor(this.name, this.value)"
+                            class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
+                        <span class="text-lg font-semibold text-white/90 select-none">PS4HEN</span>
+                    </label>
+                    <label id="nexHEN-label-initial"
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
+                        <input type="radio" name="hen" value="nexHEN" onchange="saveJbFlavor(this.name, this.value)"
+                            class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
+                        <span class="text-lg font-semibold text-white/90 select-none">nexHEN</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Scroll Down Icon -->
+            <button id="scrollDown" class="hidden absolute bottom-10 cursor-pointer"
+                onclick="ui.exploitScreen.scrollIntoView({block: 'end'});">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" fill="currentColor" viewBox="0 0 512 512">
+                    <polyline points="112 184 256 328 400 184"></polyline>
+                </svg>
+            </button>
+        </section>
+
+        <!-- Exploit section -->
+        <section id="exploit-main-screen" class="flex w-full bg-gray-900 text-white transition-opacity duration-700">
+            <div id="exploitContainer" class="grid md:grid-cols-2">
+                <!-- Exploit console panel -->
+                <div id="exploit-status-panel" class="bg-gray-800 p-6 rounded-lg flex flex-col h-full w-full">
+                    <div class="flex justify-between w-auto" style="align-items: baseline;">
+                        <h2 class="text-xl font-semibold mb-4" id="state">Exploit status</h2>
+                        <button id="successRate" style="white-space: nowrap;"
+                            class="text-base font-semibold duration-300 transform hover:scale-102 hover:border-bottom cursor-pointer"
+                            onclick="clearStats()">
+                            Success rate
+                        </button>
+                    </div>
+                    <div id="DebugConsole"
+                        class="flex-grow min-h-0 min-h-[150px] bg-black/50 p-4 rounded-lg overflow-y-auto mb-4 text-xs font-mono"
+                        dir="ltr">
+                        <pre id='console'><center>--</center></pre>
+                    </div>
+                    <!-- HEN Selector -->
+                    <div id="henSelection" class="flex items-center justify-center">
+                        <label
+                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500"
+                            id="goldhen-label-exploit">
+                            <input type="radio" name="hen2" value="GoldHEN" class="accent-blue-500 w-4 h-4 ml-2"
+                                onchange="saveJbFlavor(this.name, this.value)">
+                            <span class="text-base font-semibold text-white/90 select-none">GoldHEN</span>
+                        </label>
+                        <label id="PS4HEN-label-exploit"
+                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
+                            <input type="radio" name="hen2" value="PS4HEN" class="accent-blue-500 w-4 h-4 ml-2"
+                                onchange="saveJbFlavor(this.name, this.value)">
+                            <span class="text-base font-semibold text-white/90 select-none">PS4HEN</span>
+                        </label>
+                        <label id="nexHEN-label-exploit"
+                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
+                            <input type="radio" name="hen2" value="nexHEN" class="accent-blue-500 w-4 h-4 ml-2"
+                                onchange="saveJbFlavor(this.name, this.value)">
+                            <span class="text-base font-semibold text-white/90 select-none">nexHEN</span>
+                        </label>
+                    </div>
+                    <div id="exploitActions">
+                        <button id="exploitRun"
+                            class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 px-4 py-3 rounded-lg transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
+                                class="bi bi-play" viewBox="0 0 16 16" aria-hidden="true">
+                                <path
+                                    d="M10.804 8 5 4.633v6.734L10.804 8zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696l6.363 3.692z" />
+                            </svg>
+                            <span id="exploitRunLabel">Click to start</span>
+                        </button>
+                        <button id="autoJbTempStop"
+                            class="hidden flex items-center justify-center bg-yellow-600 hover:bg-yellow-700 p-2 rounded transition-colors">
+                            Pause Auto-Jailbreak Retries
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payloads section -->
+                <div id="payloadsSection" class="gap-4 bg-gray-800 p-6 rounded-lg flex flex-col h-full">
+                    <div class="flex justify-between">
+                        <div>
+                            <h2 class="text-xl font-semibold mb-4" id="payloads-section-title">
+                                Payloads
+                            </h2>
+                            <header class="flex space-x-3 rtl:space-x-reverse hidden" id="header2">
+                                <button onclick="settingsPopup()"
+                                    class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                                    title="Settings">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
+                                        class="bi bi-gear" viewBox="0 0 16 16">
+                                        <path
+                                            d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
+                                        <path
+                                            d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
+                                    </svg>
+                                </button>
+                                <button onclick="aboutPopup()"
+                                    class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                                    title="About">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
+                                        viewBox="0 0 512 512">
+                                        <path
+                                            d="M256,56C145.72,56,56,145.72,56,256s89.72,200,200,200,200-89.72,200-200S366.28,56,256,56Zm0,82a26,26,0,1,1-26,26A26,26,0,0,1,256,138Zm64,226H200V332h44V244H212V212h64V332h44Z" />
+                                    </svg>
+                                </button>
+                                <button onclick="themePopup()"
+                                    class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                                    title="Theme Customization">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                                        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                                        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                                        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                                        <path
+                                            d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.71 1.7-1.63 0-.44-.17-.85-.45-1.16-.27-.3-.43-.71-.43-1.15 0-.92.75-1.66 1.67-1.66h2.24c2.8 0 5.07-2.27 5.07-5.07 0-5.25-4.38-9.33-9.7-9.33z" />
+                                    </svg>
+                                </button>
+                            </header>
+                        </div>
+                        <div class="flex items-center flex-col gap-2">
+                            <input type="text" id="ps4IpInput" title="PS4's IP (can be generated if the URL isn't localhost or 127.0.0.1)"
+                                class="hidden bg-blue-600 hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white border-transparent text-center"
+                                placeholder="PS4 IP Address">
+                            <select style="background: transparent;" id="ps4FwSelect"
+                                class="hidden p-1 text-center rounded font-semibold transition-colors text-white">
+                                <option selected hidden>PS4 FW</option>
+                                <option value="4.50">4.50</option>
+                                <option value="4.55">4.55</option>
+                                <option value="4.70">4.70</option>
+                                <option value="4.71">4.71</option>
+                                <option value="4.72">4.72</option>
+                                <option value="4.73">4.73</option>
+                                <option value="4.71">4.71</option>
+                                <option value="4.74">4.74</option>
+                                <option value="5.00">5.00</option>
+                                <option value="5.01">5.01</option>
+                                <option value="5.03">5.03</option>
+                                <option value="5.05">5.05</option>
+                                <option value="5.07">5.07</option>
+                                <option value="5.50">5.50</option>
+                                <option value="5.53">5.53</option>
+                                <option value="5.55">5.55</option>
+                                <option value="5.56">5.56</option>
+                                <option value="6.00">6.00</option>
+                                <option value="6.02">6.02</option>
+                                <option value="6.20">6.20</option>
+                                <option value="6.50">6.50</option>
+                                <option value="6.51">6.51</option>
+                                <option value="6.70">6.70</option>
+                                <option value="6.71">6.71</option>
+                                <option value="6.72">6.72</option>
+                                <option value="7.00">7.00</option>
+                                <option value="7.01">7.01</option>
+                                <option value="7.02">7.02</option>
+                                <option value="7.50">7.50</option>
+                                <option value="7.51">7.51</option>
+                                <option value="7.55">7.55</option>
+                                <option value="8.00">8.00</option>
+                                <option value="8.01">8.01</option>
+                                <option value="8.03">8.03</option>
+                                <option value="8.50">8.50</option>
+                                <option value="8.52">8.52</option>
+                                <option value="9.00">9.00</option>
+                                <option value="9.03">9.03</option>
+                                <option value="9.04">9.04</option>
+                                <option value="9.50">9.50</option>
+                                <option value="9.51">9.51</option>
+                                <option value="9.60">9.60</option>
+                                <option value="10.00">10.00</option>
+                                <option value="10.01">10.01</option>
+                                <option value="10.50">10.50</option>
+                                <option value="10.70">10.70</option>
+                                <option value="10.71">10.71</option>
+                                <option value="11.00">11.00</option>
+                                <option value="11.02">11.02</option>
+                                <option value="11.50">11.50</option>
+                                <option value="11.52">11.52</option>
+                                <option value="12.00">12.00</option>
+                                <option value="12.02">12.02</option>
+                                <option value="12.50">12.50</option>
+                                <option value="12.52">12.52</option>
+                                <option value="13.00">13.00</option>
+                                <option value="13.02">13.02</option>
+                                <option value="13.04">13.04</option>
+                                <option value="13.50">13.50</option>
+                                <option value="13.52">13.52</option>
+                                <option value="14.00">14.00</option>
+                                <option value="14.02">14.02</option>
+                                <option value="14.04">14.04</option>
+                                <option value="14.05">14.05</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="border-b border-gray-200 border-gray-700 w-full sticky top-0 bg-gray-800 z-10 tabs">
+                        <ul class="flex flex-wrap -mb-px text-sm font-medium text-center w-full" id="default-tab"
+                            data-tabs-toggle="#default-tab-content" role="tablist">
+                            <li class="flex-1" role="presentation">
+                                <button class="w-full inline-block p-4 border-b-2 rounded-t-lg" id="tools-tab"
+                                    data-tabs-target="#tools" type="button" role="tab" aria-controls="tools"
+                                    aria-selected="false">Tools</button>
+                            </li>
+                            <li class="flex-1" role="presentation">
+                                <button class="w-full inline-block p-4 border-b-2 rounded-t-lg" id="homebrew-tab"
+                                    data-tabs-target="#homebrew" type="button" role="tab" aria-controls="homebrew"
+                                    aria-selected="false">Homebrew</button>
+                            </li>
+                            <li class="flex-1" role="presentation">
+                                <button
+                                    class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
+                                    id="linux-tab" data-tabs-target="#linux" type="button" role="tab"
+                                    aria-controls="linux" aria-selected="false">Linux</button>
+                            </li>
+                            <li id="advancedPayloadsTab" class="hidden flex-1" role="presentation">
+                                <button
+                                    class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
+                                    id="advanced-tab" data-tabs-target="#advanced" type="button" role="tab"
+                                    aria-controls="advanced" aria-selected="false">Advanced</button>
+                            </li>
+                            <li class="hidden flex-1" id="customPayloadsTab" role="presentation">
+                                <button
+                                    class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
+                                    id="custom-tab" data-tabs-target="#custom" type="button" role="tab"
+                                    aria-controls="custom" aria-selected="false">Custom</button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div id="payloadsGrid" class="space-y-3 overflow-y-auto flex-grow max-h-[calc(100vh-250px)]"
+                        style="overflow-x: hidden !important;">
+                        <div id="default-tab-content" class="bg-gray-800">
+                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="tools" role="tabpanel"
+                                aria-labelledby="tools-tab">
+                            </div>
+                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="homebrew" role="tabpanel"
+                                aria-labelledby="homebrew-tab">
+                            </div>
+                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="linux" role="tabpanel"
+                                aria-labelledby="linux-tab">
+                            </div>
+                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="advanced" role="tabpanel"
+                                aria-labelledby="advanced-tab">
+                            </div>
+                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="custom" role="tabpanel"
+                                aria-labelledby="custom-tab">
+                                <p class="text-sm text-white/80 mb-2" id="customPayloadUpload">Upload a custom payload
+                                    file</p>
+                                <div class="flex gap-2">
+                                    <input type="file" id="customPayloadInput" style="width: 150px;"
+                                        class="bg-gray-700 p-2 rounded flex-grow text-white border-transparent focus:ring-2 focus:ring-blue-500"
+                                        accept=".bin,.elf">
+                                    <button id="sendCustomPayloadBtn" onclick="Loadpayloads('custom')"
+                                        class="hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20px"
+                                            shape-rendering="geometricPrecision" text-rendering="geometricPrecision"
+                                            image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"
+                                            viewBox="0 0 512 512.006">
+                                            <path fill="#fff" fill-rule="nonzero"
+                                                d="M11.671 160.968L498.394.692c8.503-3.038 15.951 4.41 12.915 12.915L351.027 500.328c-5.264 15.865-27.364 15.388-32.617-.357l-71.675-234.703-234.703-71.675c-15.889-5.275-16.073-27.373-.361-32.625zm13.952 16.188l226.175 69.064L465.84 32.177 25.623 177.156z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a hidden
+                        class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
+                        href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
+                        <button
+                            class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
+                            payloads using a payload loader - External link</button>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Popups -->
+    <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
+        id="about-popup-overlay">
+        <div id="about-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
+            <h2 class="text-2xl font-bold">About WebKitty</h2>
+            <div class="space-y-2 text-white/80">
+                <p>Version: 2.0</p>
+                <p>A feature rich exploit host to jailbreak your PS4</p>
+                <p>Hosted on GitHub</p>
+            </div>
+            <div id="PS4FWOK" class="mt-4">
+                <h3 class="text-l font-bold mb-4">Supported PS4 firmware</h3>
+                <div id="listfw" class="grid-cols-4 text-sm text-white/70 mb-4">
+                    <p id="fw450-507">4.50-5.07</p>
+                    <p id="fw67">6.7x</p>
+                    <p id="fw7">7.xx</p>
+                    <p id="fw8">8.xx</p>
+                    <p id="fw9">9.xx</p>
+                    <p id="fw10">10.xx</p>
+                    <p id="fw11">11.xx</p>
+                    <p id="fw12">12.xx</p>
+                    <p id="fw13">13.xx</p>
+                    <p id="fw140x">14.0x</p>
+                    <p id="fw1404">14.04</p>
+                    <p id="fw1405">14.05</p>
+                </div>
+            </div>
+            <small id="payloaderFirmwareSemiSupported">
+                <i class="text-white/70">* Loading payloads through a HEN Payload Loader server is supported.</i>
+            </small>
+            <h3 class="text-l font-bold mt-4 mb-2" id="creditsHeader">Credits</h3>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mb-2">
+                <p>abc</p>
+                <p>sleirsgoevy</p>
+                <p>TheFlow</p>
+                <p>Flatz</p>
+                <p>Al Azif</p>
+            </div>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+                <p>Nathan Fargo</p>
+                <p>ufm42</p>
+                <p>Egycnq</p>
+                <p>Fire30</p>
+            </div>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+                <p>Jordy</p>
+                <p>Sonic-Iso</p>
+                <p>Feyzee61</p>
+                <p>Raw Game</p>
+                <p>m0zz</p>
+            </div>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+                <p>ArabPixel</p>
+                <p>Dr.Yenyen</p>
+                <p>Teligin174</p>
+                <p>Payloads' devs</p>
+            </div>
+
+            <button onclick="aboutPopup()"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-about">Close</button>
+        </div>
+    </div>
+
+    <!-- Settings popup -->
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+        id="settings-popup-overlay">
+        <div id="settings-popup"
+            class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-4">WebKitty settings</h2>
+            <!-- Choose GoldHEN version -->
+            <div id="chooseGoldHEN" class="mb-4">
+                <h3 class="text-lg font-semibold mb-2" id="ghVer">GoldHEN Versions</h3>
+                <div class="radio-group space-y-2">
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="goldhen" value="GHv2.4b19.3" onchange="setGoldHENVer(this.value);">
+                        <p>GoldHEN v2.4b19.3 - </p>
+                        <pre id="latestVer"> Latest</pre>
+                    </label>
+                    <details>
+                        <summary>Other versions</summary>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b19" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b19</p>
+                        </label>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.14" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.14</p>
+                        </label>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.13"
+                                onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.13</p>
+                        </label>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.12"
+                                onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.12</p>
+                        </label>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.10"
+                                onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.10</p>
+                        </label>
+                    </details>
+                </div>
+            </div>
+            <div id="chooseExploitChain" class="mb-4">
+                <h3 class="text-lg font-semibold mb-2" id="exploitChainTitle">Exploit Chain</h3>
+                <div class="radio-group space-y-2 flex flex-wrap">
+                    <label class="flex items-center text-white/80" id="modularLapseExp">
+                        <input type="radio" name="exploitChain" value="0" onchange="exploitChain(this.value);">
+                        <p id="modularLapse">PSFree Lapse Modular</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="bundleLapseExp">
+                        <input type="radio" name="exploitChain" value="1" onchange="exploitChain(this.value);">
+                        <p id="bundleLapse">PSFree Lapse Bundle</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="badHoistExp">
+                        <input type="radio" name="exploitChain" value="2" onchange="exploitChain(this.value);">
+                        <p id="badHoist">BadHoist</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="cssFontFaceNetCtrlExp">
+                        <input type="radio" name="exploitChain" value="3" onchange="exploitChain(this.value);">
+                        <p id="cssFontFaceNetCtrl">CSSFontFace Netctrl</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="cssFontFaceLapseExp">
+                        <input type="radio" name="exploitChain" value="4" onchange="exploitChain(this.value);">
+                        <p id="cssFontFaceLapse">CSSFontFace Lapse</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="slopKitLapseExp">
+                        <input type="radio" name="exploitChain" value="5" onchange="exploitChain(this.value);">
+                        <p id="slopKitLapse">Slopkit Lapse</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="slopKitNetCtrlExp">
+                        <input type="radio" name="exploitChain" value="6" onchange="exploitChain(this.value);">
+                        <p id="slopKitNetCtrl">Slopkit Netctrl</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="relapseExp">
+                        <input type="radio" name="exploitChain" value="7" onchange="exploitChain(this.value);">
+                        <p id="relapse">Slopkit Relapse</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="bpfDoubleFreeExp">
+                        <input type="radio" name="exploitChain" value="8" onchange="exploitChain(this.value);">
+                        <p id="bpfDoubleFree">Bpf Double Free</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="slopkitAfterglowExp">
+                        <input type="radio" name="exploitChain" value="9" onchange="exploitChain(this.value);">
+                        <p id="slopkitAfterglow">Slopkit Afterglow</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="wobkotLapseExp">
+                        <input type="radio" name="exploitChain" value="10" onchange="exploitChain(this.value);">
+                        <p id="wobkotLapse">Wobkot lapse</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="wobkotAfterglowExp">
+                        <input type="radio" name="exploitChain" value="11" onchange="exploitChain(this.value);">
+                        <p id="wobkotAfterglow">Wobkot Afterglow</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="cssFontFaceAfterglow6xxExp">
+                        <input type="radio" name="exploitChain" value="12" onchange="exploitChain(this.value);">
+                        <p id="cssFontFaceAfterglow6xx">CSSFontFace Afterglow 6.xx</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="slopkitBlackpoolExp">
+                        <input type="radio" name="exploitChain" value="13" onchange="exploitChain(this.value);">
+                        <p id="slopkitBlackpool">Slopkit Blackpool</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="exlpoExp">
+                        <input type="radio" name="exploitChain" value="14" onchange="exploitChain(this.value);">
+                        <p id="exlpo">Exlpo</p>
+                    </label>
+                </div>
+            </div>
+            <div id="advancedPayloads" class="mb-6">
+                <h3 class="text-lg font-semibold mb-2" id="optionsHeader">Options</h3>
+                <div class="radio-group flex flex-wrap mb-4">
+                    <label class="flex items-center text-white/80">
+                        <input type="checkbox" id="advancedPayloadsInput" onclick="setAdvancedPayloads(this.checked)">
+                        <p id="showAdvancedPayloads">Show Advanced Payloads</p>
+                    </label>
+                </div>
+                <div class="flex">
+                    <label id="autoJbOption" class="flex items-center text-white/80">
+                        <input type="checkbox" id="autoJb" onclick="setAutoJb(this.checked)">
+                        <p id="autoJbText">Auto Jailbreak</p>
+                    </label>
+                    
+                    <div id="autoJbTimer">
+                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
+                            onclick="changeAutoJbTimer('+')" aria-label="Increase delay">+</button>
+                        <p id="autoJbTimerTextWrapper"><span id="autoJbTimerText">-</span><span>s</span></p>
+                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
+                            onclick="changeAutoJbTimer('-')" aria-label="Decrease delay">-</button>
+                    </div>
+                </div>
+                <label id="autoJbContainer" class="flex items-center text-white/80">
+                    <input type="checkbox" id="autoJbRetry" onclick="setAutoJbRetry(this.checked)">
+                    <p id="autoJbRetryText">Auto-Retry Jailbreak</p>
+                </label>
+                <label id="reloadAfterJb" class="flex items-center text-white/80">
+                    <input type="checkbox" id="reloadAfterJbInput" onclick="setReloadAfterJb(this.checked)">
+                    <p id="reloadAfterJbText">Reload After a successful Jailbreak</p>
+                </label>
+                <label id="bareboneJBOption" class="flex items-center text-white/80">
+                    <input type="checkbox" id="bareboneJBInput" onclick="setBareboneJB(this.checked)">
+                    <p id="bareboneJB">Barebone Jailbreak Experience</p>
+                </label>
+            </div>
+            <button onclick="ipGuess()"
+                class="hidden bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="scanPayLoader">
+                Scan for payload loader server
+            </button>
+            <button onclick="shutdownServer()"
+                class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
+                id="shutdownServerBtn">
+                Shutdown Server
+            </button>
+            <button onclick="settingsPopup()"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-settings">Close</button>
+        </div>
+    </div>
+
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+        id="theme-popup-overlay">
+        <div id="theme-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-4">Customization Settings</h2>
+            <!-- Language chooser -->
+            <div id="chooselang" class="mb-6">
+                <h3 class="text-lg font-semibold mb-2">Language</h3>
+                <div class="radio-group space-y-2 flex flex-wrap">
+                    <!-- Language options -->
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="en" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>English</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="fa" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>فارسی</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ar" class="ml-2"
+                            onchange="saveLanguage(this.value); ">
+                        <p>العربية</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ru" class="ml-2"
+                            onchange="saveLanguage(this.value); ">
+                        <p>Русский</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="es" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Espa&ntilde;ol</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="tr" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>T&uuml;rk&ccedil;e</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="it" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Italiano</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="de" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Deutsch</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="zh-cn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>简体中文</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="pt-br" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Português (Brasil)</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="az" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Azərbaycan</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="vi-vn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Tiếng Việt</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="idn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Bahasa Indonesia</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ja" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>日本語</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="pl" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Polski</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="sk" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Slovenčina</p>
+                    </label>
+                </div>
+            </div>
+            <div id="chooseTheme" class="mb-4 flex">
+                <h3 class="text-lg font-semibold mb-2" id="layout">Layout</h3>
+                <div class="radio-group flex flex-col gap-1" id="layouts">
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="theme" value="index" onchange="setLayout(this.value);">
+                        <p id="defaultTheme">Default</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="theme" value="compact" onchange="setLayout(this.value);">
+                        <p id="compactTheme">Compact</p>
+                    </label>
+                </div>
+                <!-- Color  -->
+                <h3 class="text-lg font-semibold mb-2" id="themeWord">Theme</h3>
+                <div class="radio-group grid grid-cols-2 gap-x-4 gap-y-2" id="colors">
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="default" onchange="setTheme(this.value);">
+                        <p id="defaultColor">Default</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="vibrant" onchange="setTheme(this.value);">
+                        <p id="vibrantColor">Vibrant</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="catppuccino" onchange="setTheme(this.value);">
+                        <p id="catppuccinoColor">Catppuccino</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="noir" onchange="setTheme(this.value);">
+                        <p id="noirColor">Noir</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="crimson" onchange="setTheme(this.value);">
+                        <p id="crimsonColor">Crimson</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="matrix" onchange="setTheme(this.value);">
+                        <p id="matrixColor">Matrix</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="white" onchange="setTheme(this.value);">
+                        <p id="whiteColor">White</p>
+                    </label>
+                </div>
+            </div>
+            <button onclick="themePopup()"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-theme">Close</button>
+        </div>
+    </div>
+
+    <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
+        id="choose-fanThreshold-overlay">
+        <div id="choose-fanThreshold" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
+            <h2 class="text-2xl font-bold mb-4">Fan Threshold</h2>
+            <div class="space-y-2 text-white/80">
+                <p>Sets the temperature threshold where the fan will kick into turbo.</p>
+            </div>
+            <div class="mt-6">
+                <h3 class="text-l font-bold mb-4">Select a temperature</h3>
+                <div class="flex justify-around gap-2 text-sm text-white/70 w-full">
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="60"
+                        onclick="loadFanThreshold(this.id);">60°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="70"
+                        onclick="loadFanThreshold(this.id);">70°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="80"
+                        onclick="loadFanThreshold(this.id);">80°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="85"
+                        onclick="loadFanThreshold(this.id);">85°C</button>
+                </div>
+            </div>
+
+            <div id="defaultTempDiv" class="flex justify-center gap-2 flex-col">
+                <small class="text-center">&#8593;</small>
+                <small class="text-center" id="defaultTemp">Default</small>
+            </div>
+            <button onclick="chooseFanThreshold()"
+                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-fanChoose">
+                Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Global Error Tracker
+        function reportGlobalError(title, details) {
+            var errorConsole = document.getElementById('console');
+            if (!errorConsole) return;
+
+            if (errorConsole.textContent.trim() === '--') {
+                errorConsole.textContent = '';
+            }
+
+            var entry = document.createElement('span');
+            entry.style.color = '#f87171';
+            entry.style.whiteSpace = 'pre-wrap';
+            entry.textContent = title + '\n' + details + '\n\n';
+            errorConsole.appendChild(entry);
+
+            var consolePanel = document.getElementById('DebugConsole');
+            if (consolePanel) consolePanel.scrollTop = consolePanel.scrollHeight;
         }
-        window.__cleanBar = function () {
-          try { history.replaceState(null, '', origUrl); } catch (eR3) {}
+
+        window.onerror = function (msg, url, lineno, colno, error) {
+            var stack = error && error.stack ? error.stack : 'No stack trace';
+            var details = 'URL: ' + url + '\nLine: ' + lineno + ', Col: ' + colno + '\n\n' + stack;
+            console.error('[onerror]', msg, url, lineno, colno, stack);
+            reportGlobalError('Error: ' + msg, details);
+            return true;
         };
-      } catch (eQ) {}
-      try { if (typeof window.__fbStartElapsed === 'function') window.__fbStartElapsed(); } catch (eE) {}
-      var s14 = document.createElement('script');
-      s14.type = 'module';
-      s14.src = './js/jb.js';
-      s14.onerror = function () {
-        starting = false;
-        window.__fbRunning1404 = false;
-        freezeElapsed();
-        try { recordRun('fail'); } catch (eR) {}
-        stopElapsed();
-        document.body.className = 'fail';
-        showLoader();
-        setPayloadTag('ناموفق', 'off');
-        if (msgEl) { msgEl.textContent = 'ناموفق'; msgEl.className = 'bad'; }
-        if (failMsgEl) failMsgEl.style.display = 'block';
-        clearAuto();
-        detectInfo();
-      };
-      document.body.appendChild(s14);
-      return;
-    }
-    var s = document.createElement('script');
-    s.src = 'src/main.js?v=ghb19';
-    s.onload = function () {
-      try { if (typeof window.__wobStart === 'function') window.__wobStart(); } catch (e) {}
-    };
-    s.onerror = function () {
-      starting = false;
-      freezeElapsed();
-      try { recordRun('fail'); } catch (eR) {}
-      stopElapsed();
-      document.body.className = 'fail';
-      showLoader();
-      setPayloadTag('ناموفق', 'off');
-      if (msgEl) { msgEl.textContent = 'ناموفق'; msgEl.className = 'bad'; }
-      if (failMsgEl) failMsgEl.style.display = 'block';
-      clearAuto();
-      detectInfo();
-    };
-    document.body.appendChild(s);
-  }
 
-  b.onclick = function () {
-    try { if (sessionStorage.getItem('fb_jb_done') === '1') { var s=document.getElementById('sub'); if (s) s.textContent='در این نشست جیلبریک انجام شده است؛ برای تلاش دوباره مرورگر را ببندید و باز کنید.'; return; } } catch (e) {}
+        // Catch unhandled promise rejections
+        window.addEventListener('unhandledrejection', function (event) {
+            var reason = event.reason;
+            var msg = reason instanceof Error
+                ? reason.message + '\n\nStack:\n' + reason.stack
+                : String(reason);
+            console.error('[unhandledrejection]', reason);
+            reportGlobalError('Unhandled Promise Rejection:', msg);
+        });
 
-    if (b.disabled) return;
-    try { sessionStorage.setItem(COUNT, '0'); } catch (e) {}
-    markStarted();
-    startOnce();
-  };
+        var ua = navigator.userAgent;
+        var isPS4 = ua.indexOf("PlayStation 4") !== -1;
+        var is67x = ((ua.indexOf(" 6.70") !== -1) || (ua.indexOf(" 6.71") !== -1) || (ua.indexOf(" 6.72") !== -1));
+        window.entrypoint672_result = 0;
+        window.exploitsetup672_result = 0;
 
-  window.__fbOnSoftFail = function () {
-    if (!wasStarted()) return;
-    if (document.body.className.indexOf('done') >= 0) { clearAuto(); return; }
-    freezeElapsed();
-    stopElapsed();
-    setPayloadTag('در انتظار', 'off');
-    applyRetryStyle();
-    var n = bumpAuto();
-    if (n > LIMIT) {
-      try { recordRun('fail'); } catch (eR) {}
-      starting = false;
-      try {
-        var bb = document.getElementById('run');
-        if (bb) { bb.disabled = false; applyRetryStyle(); }
-      } catch (e) {}
-      return;
-    }
-    /* Only log the final give-up - intermediate auto-retries clutter Recent. */
-    if (statusEl) statusEl.textContent = 'تلاش مجدد (' + n + '/' + LIMIT + ')...';
-    /* Same short gap as origin/master (repo almost lands first try). */
-    setTimeout(function () {
-      try { location.reload(); } catch (e) {}
-    }, 100);
-  };
+        var jailbreakNow = sessionStorage.getItem("jailbreakNow") != null;
+        // Load 6.7x entrypoint if needed conditionally
+        // This MUST run before DOMContentLoaded for the exploit timing to work.
+        if (isPS4 && is67x && jailbreakNow) {
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', './src/badhoist/672entrypoint.js', false);
+                xhr.send('');
+                if (xhr.status === 200) {
+                    eval.call(top.window, xhr.responseText);
+                }
+            } catch (e) {
+                // Non-breaking. the entrypoint check in badHoistJailbreak() will handle failure
+                console.error("Early entrypoint hook failed: " + e.message);
+            }
+        }
+    </script>
+    <script src="./includes/js/storage.js"></script>
+    <script src="./includes/js/testMode.js"></script>
+    <script src="./includes/js/firmware.js"></script>
+    <script src="./includes/js/utilities.js"></script>
+    <script src="./includes/js/HENs.js"></script>
+    <script src="./includes/js/checkFw.js"></script>
+    <!-- Choose jailbreak.js or jailbreak-legacy.js for older browsers, generated with Babel -->
+    <script id="main-logic-loader">
+        (function () {
+            var isModern = 'noModule' in document.createElement('script');
+            var scriptPath = isModern ? './includes/js/jailbreak.js' : './includes/js/jailbreak-legacy.js';
+            document.write('<script src="' + scriptPath + '"><\/script>');
+        })();
+    </script>
+    <script src="./includes/js/initial.js"></script>
+    <script src="./includes/js/cache.js"></script>
+    <script src="./includes/js/deliverPayload.js"></script>
+    <script src="./includes/js/payloadsList.js"></script>
+    <script src="./includes/js/design.js"></script>
+    <script src="./includes/js/language.js"></script>
+    <script src="./includes/js/autoJbRetry.js"></script>
+    <script src="./includes/js/events.js"></script>
+    <script src="./includes/js/payloadsHandler.js"></script>
+    <script>
+        // Perform one lightweight internet reachability check per page load.
+        // This is independent of the offline cache and does not delay WebKitty startup.
+        (function () {
+            function checkInternetConnection() {
+                var indicator = document.getElementById('internetStatus');
+                if (!indicator) return;
 
-  window.__fbOnDone = function () {
-    try { setRunStep(3); } catch (eSt) {}
-    if (window.__fbDoneOnce) return;
-    window.__fbDoneOnce = 1;
-    if (isFw1404()) {
-      try { if (bodyObs) bodyObs.disconnect(); } catch (eO) {}
-    }
-    try { sessionStorage.setItem('fb_jb_done', '1'); } catch (eS) {}
-    clearAuto();
-    freezeElapsed();
-    try { recordRun('ok'); } catch (eR) {}
-    stopElapsed();
-    try { if (typeof window.__fbSetPayload === 'function') window.__fbSetPayload(true); } catch (e) {}
-    /* Stay on the loader card showing the 3. Done state and elapsed time. */
-    try { document.body.className = 'done'; } catch (eB) {}
-    try { showLoader(); } catch (eL) {}
-    try { detectInfo(); } catch (eI) {}
-  };
-  var hide = function () {
-    var w = document.getElementById('wrap');
-    var o = document.getElementById('out');
-    var r = document.getElementById('ramBox');
-    if (w) { w.style.display = 'none'; w.hidden = true; }
-    if (o) { o.style.display = 'none'; }
-    if (r) { r.style.display = 'none'; }
-    if (document.body.className.indexOf('log') >= 0) {
-      document.body.className = document.body.className.replace(/\blog\b/g, '').replace(/^\s+|\s+$/g, '');
-      if (document.body.className.indexOf('done') < 0 && document.body.className.indexOf('fail') < 0) {
-        document.body.className = (document.body.className + ' running').replace(/^\s+/, '');
-      }
-    }
-    if (window.__fbRunning1404) {
-      var cls = ' ' + String(document.body.className || '') + ' ';
-      if (cls.indexOf(' done ') >= 0 && !window.__fbDoneOnce) {
-        window.__fbRunning1404 = false;
-        try { if (typeof window.__fbOnDone === 'function') window.__fbOnDone(); } catch (eD) {}
-      } else if (cls.indexOf(' fail ') >= 0 && !window.__fbFail1404Once) {
-        window.__fbFail1404Once = 1;
-        window.__fbRunning1404 = false;
-        starting = false;
-        freezeElapsed();
-        try { recordRun('fail'); } catch (eF) {}
-        stopElapsed();
-        showLoader();
-        setPayloadTag('ناموفق', 'off');
-        if (msgEl) { msgEl.textContent = 'ناموفق'; msgEl.className = 'bad'; }
-        if (failMsgEl) failMsgEl.style.display = 'block';
-        clearAuto();
-        detectInfo();
-      }
-    }
-  };
-  hide();
-  var bodyObs = null;
-  if (typeof MutationObserver !== 'undefined') {
-    bodyObs = new MutationObserver(hide);
-    bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  }
+                var finished = false;
+                var pingImage = new Image();
+                var timeoutId = setTimeout(function () {
+                    setConnectionStatus(false);
+                }, 5000);
 
-  /* AppCache offline handler */
-  (function bindAppCache() {
-    var ac = window.applicationCache;
-    if (!ac) return;
-    function setSub(t) {
-      if (starting || alreadyDone()) return;
-      var el = document.getElementById('sub');
-      if (el) el.textContent = t;
-    }
-    ac.addEventListener('downloading', function () { setSub('در حال ذخیرهٔ فایل‌ها برای استفادهٔ آفلاین...'); }, false);
-    ac.addEventListener('progress', function (e) {
-      if (e && e.total) setSub('ذخیرهٔ آفلاین ' + Math.round(e.loaded / e.total * 100) + '٪...');
-    }, false);
-    ac.addEventListener('cached', function () { setSub('ذخیرهٔ آفلاین انجام شد؛ برای شروع دکمهٔ «شروع» را بزنید.'); }, false);
-    ac.addEventListener('noupdate', function () { setSub('نسخهٔ آفلاین آماده است؛ برای شروع دکمهٔ «شروع» را بزنید.'); }, false);
-    ac.addEventListener('updateready', function () {
-      try { ac.swapCache(); } catch (e) {}
-      setSub('کش به‌روزرسانی شد؛ صفحه در حال بارگذاری دوباره است...');
-      setTimeout(function () { window.location.reload(); }, 500);
-    }, false);
-  })();
+                function setConnectionStatus(isOnline) {
+                    if (finished) return;
+                    finished = true;
+                    clearTimeout(timeoutId);
+                    pingImage.onload = null;
+                    pingImage.onerror = null;
 
-  if (alreadyDone()) {
-    b.disabled = true;
-    var subDone = document.getElementById('sub');
-    if (subDone) subDone.textContent = 'در این نشست جیلبریک انجام شده است.';
-  } else if (wasStarted() && document.body.className.indexOf('done') < 0) {
-    applyRetryStyle();
-    setTimeout(function () { startOnce(); }, 250);
-  }
-})();
-</script>
+                    var statusClass = isOnline ? 'is-online' : 'is-offline';
+                    var statusColor = isOnline ? '#22c55e' : '#ef4444';
+                    var globe = indicator.querySelector('svg');
+
+                    indicator.classList.remove('is-online', 'is-offline');
+                    indicator.classList.add(statusClass);
+
+                    // Apply the status color directly to both the wrapper and SVG.
+                    // This avoids theme CSS or inherited styles overriding the icon.
+                    indicator.style.setProperty('color', statusColor, 'important');
+                    if (globe) {
+                        globe.style.setProperty('color', statusColor, 'important');
+                        globe.style.setProperty('stroke', statusColor, 'important');
+                        globe.setAttribute('stroke', statusColor);
+                    }
+
+                    indicator.setAttribute('aria-label', isOnline
+                        ? 'Internet connection available'
+                        : 'Google could not be reached');
+                    indicator.title = isOnline
+                        ? 'Internet connection available'
+                        : 'Google could not be reached';
+                }
+
+                pingImage.onload = function () { setConnectionStatus(true); };
+                pingImage.onerror = function () { setConnectionStatus(false); };
+                pingImage.src = 'https://www.google.com/favicon.ico?webkitty-connectivity=' + new Date().getTime();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', checkInternetConnection);
+            } else {
+                checkInternetConnection();
+            }
+        })();
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.abortLoading) return;
+            if (typeof loadSettings === 'function') {
+                loadSettings();
+            }
+        });
+    </script>
 </body>
+
 </html>
-
-
-
